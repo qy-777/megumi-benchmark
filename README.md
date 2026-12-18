@@ -4,9 +4,10 @@
 
 ## 安装与验收
 
-请在仓库根目录使用全新 Python 3.13 虚拟环境。第一条命令安装仓内按 SHA-256 锁定的 S1 wheel，第二条补齐依赖。无需克隆引擎或启动桌面服务。
+请在仓库根目录使用全新 Python 3.13 虚拟环境。首次运行 bootstrap.py 下载并校验 S1 wheel 和输入样例，之后可用 --offline 检查本地缓存。无需克隆引擎或启动桌面服务。
 
 ~~~sh
+python -I bootstrap.py
 python -m pip install --no-deps --require-hashes -r requirements-sdk.txt
 python -m pip install ".[test]"
 python -m pip check
@@ -31,7 +32,7 @@ python -m megumi_benchmark verify examples/smoke.yaml --output .megumi_runs/demo
 ~~~python
 from megumi_benchmark import make
 
-env = make("examples/probe.yaml", role="sender")
+env = make("vendor/minimal.yaml", role="sender")
 obs, info = env.reset(seed=42)
 while env.legal_actions():
     obs, reward, done, truncated, info = env.step(env.legal_actions()[0])
@@ -46,4 +47,4 @@ env.close()
 - 支持多角色对照、固定对手、参数扫描和跨局接力。每个样本保留物理战报。玩家均值剔除环境席与观察席。局部 CFR+ 与局部最优响应只做单步参考。
 - 同条件、同席位、同种子配对。报告样本方差、下尾 CVaR10、配对差与标准误。缺失值保留为空。模型费用按实际返回用量记录。
 - 远程调用选装 llm 依赖，密钥仅从 PROVIDER_API_KEY 形式的环境变量读取，例如 DEEPSEEK_API_KEY。仅对可信世界启用本地 Python 扩展。
-- run_manifest.json 绑定 SDK 版本、wheel 及实际文件摘要、评测器源码摘要和世界配置。校验失败时禁止继续旧任务。更换 SDK 时同步更新 vendor、requirements-sdk.txt 和 engine.lock.json 并复验物理指纹。
+- run_manifest.json 绑定 SDK 版本、wheel 及实际文件摘要、评测器源码摘要和世界配置。校验失败时禁止继续旧任务。更换 SDK 时同步更新 bootstrap.py、requirements-sdk.txt 和 engine.lock.json 并复验物理指纹。

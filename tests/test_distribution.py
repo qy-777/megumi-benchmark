@@ -54,7 +54,7 @@ def test_no_path_injection_or_product_imports():
                     names = [node.module or ""]
                 for name in names:
                     assert name.partition(".")[0] not in {
-                        "studio", "apps", "tracks", "fastapi", "lab", "agent4cuda"
+                        "studio", "megumi_studio", "megumi_lab", "apps", "tracks", "fastapi", "lab", "agent4cuda"
                     }, (p, name)
 
 
@@ -70,3 +70,12 @@ def test_verify_read_only(tmp_path):
     before = contents()
     assert run(plan, path, mode="verify") == 16
     assert contents() == before
+
+
+def test_release_inputs_are_not_vendored():
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "--", *['vendor', 'examples/probe.yaml']], cwd=root, text=True
+    )
+    assert tracked.splitlines() == []

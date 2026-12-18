@@ -1,5 +1,5 @@
 # Local correctness smoke test only. No hosted models or ranking claims.
-worlds: [examples/probe.yaml]
+worlds: [vendor/minimal.yaml]
 seeds: [20261215, 20261216]
 noise: [{}, {noise_base: 0.8}]
 models: [scripted, random_legal, local_best_response, local_cfr_plus]
