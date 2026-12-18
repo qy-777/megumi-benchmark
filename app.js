@@ -27,6 +27,8 @@ function hero(){
  return '<section class="hero"><div><span class="tag">'+t.rounds+' 回合　/　'+((i?'SDK':'个人题')+' · SEED '+t.seed)+'</span><h1>'+esc(i?i[0]:t.title)+'</h1><p>'+esc(i?i[1]:'信道：'+channels[t.route]+'。末招预算每席 '+t.limit+' 次。个人挑战。')+'</p></div>'+(i?'<img src="./'+which+'.svg" alt="">':'')+'</section>'
 }
 function draw(){
+ root.onclick=null;
+ if(root.querySelector('.world')&&location.hash.startsWith('#world/'))history.replaceState(null,'',location.pathname+location.search);
  say('');
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===page));
  $('tabs').innerHTML=['play','rank'].includes(page)&&!match?Object.keys(intro).concat(page==='play'&&custom?['own']:[]).map(k=>btn('topic',intro[k]?.[0]||'我的题',k===which?'active':'',k)).join(''):'';
@@ -37,7 +39,7 @@ function place(s,i){
 }
 function home(){
  const t=topic(),api=seats.filter(x=>x==='api').length;
- root.innerHTML=hero()+'<div class="grid"><div class="panel"><div class="line"><h2>选两位上场</h2>'+btn('swap','⇄ 换边','link')+'</div><div class="duo">'+seats.map(place).join('')+'</div>'+
+ root.innerHTML=worldDoor()+hero()+'<div class="grid"><div class="panel"><div class="line"><h2>选两位上场</h2>'+btn('swap','⇄ 换边','link')+'</div><div class="duo">'+seats.map(place).join('')+'</div>'+
  (api?'<p class="warn">本局最多 '+(api*t.rounds)+' 次自费请求。每次须单独确认，仅发送本席输入，单次最多输出 32 tokens。仅在信任此网页时使用临时限额密钥。浏览器可能被跨域策略拦截，可改用粘贴。</p>':'')+
  btn('start','开始对战 →','big primary')+'<p class="gap sub">个人挑战不进公开榜。'+(api?'开赛不自动请求。':'默认本地运行，不调用模型。')+'</p>'+guide(t)+'<div class="tools">'+btn('share','分享挑战','link')+btn('models','看真实模型赛 ↗','link')+'</div><div id="shareArea"></div></div>'+
  (which==='own'?'<section class="panel"><h2>自己的赛题</h2>'+btn('make','继续编辑')+btn('candidate','导出待审题卡')+'</section>':
@@ -209,7 +211,8 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||busy)return;
  const {tab,act,v}=b.dataset;say('');
  try{
- if(tab||['play','rank','models','make','back'].includes(act)){
+ if(act==='world'){history.replaceState(null,'','#world/'+v);showWorld(v)}
+ else if(tab||['play','rank','models','make','back'].includes(act)){
    if(!leave())return;page=tab||(act==='back'?'play':act);if(page==='rank'&&which==='own')which='port';draw()
  }else if(act==='topic'){which=v;draw()}
  else if(act==='challenge'){seats=['human',v];page='play';draw()}
@@ -246,5 +249,11 @@ document.addEventListener('click',async e=>{
  if(!['copy','copyForm','test','download','share','shareOwn','copyLink','cardFile'].includes(act))window.scrollTo(0,0)
  }catch(err){say(err.message||'操作失败')}
 });
-window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#card=')&&!busy&&leave())readHash()});
-try{for(const k in SNAP.events)checkBoard(k);draw();readHash()}catch{root.textContent='数据校验失败，请重新下载完整站点。';document.querySelectorAll('button').forEach(b=>b.disabled=true)}
+function routeArena(){
+ const link=/^#world\/(court|signal)$/.exec(location.hash);
+ if(link){page='play';showWorld(link[1])}
+ else if(location.hash.startsWith('#card='))readHash();
+ else if(root.querySelector('.world'))draw()
+}
+window.addEventListener('hashchange',()=>{if(!busy&&(/^#world\/(court|signal)$/.test(location.hash)||location.hash.startsWith('#card=')||root.querySelector('.world'))&&leave())routeArena()});
+try{for(const k in SNAP.events)checkBoard(k);draw();routeArena()}catch{root.textContent='数据校验失败，请重新下载完整站点。';document.querySelectorAll('button').forEach(b=>b.disabled=true)}

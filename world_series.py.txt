@@ -1,0 +1,73 @@
+"""Only export curated, explicitly public synthetic fixtures. Run with installed Benchmark rc14."""
+import argparse
+import asyncio
+import json
+
+SEEDS=(*range(8),17)
+import os
+from pathlib import Path
+from megumi_benchmark.worlds import POLICIES, canonical, evaluate, load, verify
+
+REV="ff001da486e8dd7d68bb8add65806d4184fcc160"
+LOCK={
+    "court":("3343889ef5365e96cc040b01751a6a5d045db6ca81c6a85af28b1c4c72cea51f","3a4e2269b38abfdc4556dd24b3855c5b"),
+    "signal":("892147f670dfc81033cb76018214046155ca3b4431e31c56483eefbebc8cede2","feea8df3c2a13b9bbf6b22017f5d88d7"),
+}
+
+
+async def series(path,key,seed):
+    d,h=load(path)
+    if h!=LOCK[key][0]:
+        raise ValueError("not an approved public fixture")
+    games=[]
+    for seats,swap in [({},None),({"r0":"reply"},None),({"r0":"reply","r1":"work"},("r0","r1"))]:
+        report=await evaluate(path,seed,seats,swap)
+        if report["project_sha256"]!=h:
+            raise ValueError("input changed")
+        await verify(path,report)
+        for r in report["runs"]:
+            steps=[]
+            for frame in r["frames"]:
+                steps.append({n:dict(actions=v["actions"],cost=v["cost"],after=v["after"]) for n,v in frame.items()})
+            games.append(dict(players=r["players"],fingerprint=r["fingerprint"],steps=steps,
+                              initial={n:v["before"] for n,v in r["frames"][0].items()}))
+            print(key,seed,r["players"],r["fingerprint"],len(steps),flush=True)
+    if seed==17 and games[0]["fingerprint"]!=LOCK[key][1]:
+        raise ValueError("baseline diverged from SDK fixture")
+    return dict(title=d["title"],intro=d["intro"],unit=d["unit"],cycle=d["cycle"]["name"],
+                phases=[p["name"] for p in d["cycle"]["phases"]],
+                resources={"energy":d["resource"],"slot":"行动位",**{"s"+str(x["id"]):x["name"] for x in d["stock"]}},
+                roles={"r"+str(p["id"]):p["name"] for p in d["people"]},
+                project=h,revision=REV,engine=report["engine"],policies={p:POLICIES[p] for p in ("author","reply","work","reverse","wait")},seed=seed,games=games)
+
+
+async def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("projects",type=Path)
+    parser.add_argument("output",type=Path,help="scenes.js")
+    parser.add_argument("--check",action="store_true")
+    args=parser.parse_args()
+    result={}
+    for key in LOCK:
+        # Intern identical seat rows losslessly. No reconstruction of game mechanics on the client.
+        pool={}
+        conditions={}
+        for seed in SEEDS:
+            scene=await series(args.projects/(key+".json"),key,seed)
+            for game in scene["games"]:
+                for frame in game["steps"]:
+                    for name,row in frame.items():
+                        frame[name]=pool.setdefault(canonical(row),len(pool))
+            conditions[seed]=scene.pop("games")
+        result[key]=dict(scene,conditions=conditions,pool=[json.loads(row) for row in pool])
+    raw=b"const SCENES="+canonical(result)+b";\n"
+    if args.check:
+        if args.output.read_bytes()!=raw:
+            raise ValueError("public view differs from replay")
+    else:
+        args.output.write_bytes(raw)
+
+
+if __name__=="__main__":
+    os.environ["MEGUMI_SANDBOX_MODE"]="1"
+    asyncio.run(main())

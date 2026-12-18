@@ -126,3 +126,27 @@ for config,nodes in menus["paths"].items():
         if len(path)+2<2*int(rounds):
             assert all(path+str(a)+str(b) in nodes for a,b in itertools.product(*(v["legal"] for v in views)))
 print("PASS 120 SDK menu variants")
+
+scenes=json.loads((root/"scenes.js").read_text("utf8").removeprefix("const SCENES=").removesuffix(";\n"))
+assert set(scenes)=={"court","signal"}
+for key,scene in scenes.items():
+    count,length=(5,12) if key=="court" else (4,16)
+    assert scene["engine"]["version"]=="2.0.0rc14" and scene["seed"]==17
+    seats=set(scene["roles"])
+    assert len(seats)==count and all(len(gs)==4 for gs in scene["conditions"].values())
+    assert set(scene["conditions"])==set(map(str,[*range(8),17]))
+    for games in scene["conditions"].values():
+        for g,first in zip(games,[("author","author"),("reply","author"),("reply","work"),("work","reply")],strict=True):
+            assert g["players"]==dict(dict.fromkeys(seats,"author"),r0=first[0],r1=first[1])
+            assert len(g["steps"])==length and g["initial"]==games[0]["initial"]
+            for step in g["steps"]:
+                assert set(step)==seats
+                for ref in step.values():
+                    assert type(ref)==int and 0<=ref<len(scene["pool"])
+                    row=scene["pool"][ref]
+                    assert set(row)=={"actions","after","cost"}
+                    assert all(0<=v for v in row["cost"].values())
+                    v=row["after"]
+                    assert all(sender in seats for sender,_ in v["received"])
+                    assert v["met"] is (all(x>=limit for _,x,limit in v["goals"]) if v["goals"] else None)
+print("PASS 2 public projects, 72 games, 1008 steps, role objectives")

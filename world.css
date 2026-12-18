@@ -1,0 +1,26 @@
+.theatre{background:#203551;color:#fff8e8;padding:18px 22px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px;flex-wrap:wrap}
+.theatre small{color:#ffce82;letter-spacing:2px}
+.theatre button{background:transparent;border:1px solid #9aaec7;padding:9px 12px;font-size:14px}
+.theatre button.watch{background:#ffce82;border-color:#ffce82;color:#203551;margin-right:8px}
+.theatre h2,.world h2{margin:5px 0;font-size:19px}
+.world{max-width:740px;margin:auto;overflow-wrap:anywhere}
+.world h1{font:700 30px/1.25 serif;margin:10px 0}
+.world p{margin:9px 0 14px}
+.world .choose,.timeline,.scrub,.chips,.world .row{display:flex;align-items:center;gap:6px}
+.world .choose button,.scrub button{flex:1;padding:9px 1px;font-size:14px}
+.world button[aria-pressed=true]{background:#203551;color:white}
+.world .scrub{justify-content:space-between;margin:16px 0 4px;font-size:14px}
+.scrub button{max-width:90px}
+.timeline{gap:3px;margin:0 0 9px}
+.timeline button{flex:1;padding:8px 0;background:#d8e0db;border:0;border-radius:4px}
+.world .lens{margin:10px 0 18px;padding:14px;border-top:4px solid #203551}
+.lens h2{color:#865218;margin:12px 0}
+.chips{flex-wrap:wrap;font-size:13px;margin:6px 0}
+.chips span{background:#eff1e9;border-radius:6px;padding:3px 6px}
+.world .row{border-bottom:1px solid #ccd2c6;padding:10px 0;font-size:14px}
+.world .row b{min-width:4.5em}
+.world strong{margin-left:auto;min-width:2em}
+.world details,.world .row+h2{margin-top:20px}
+@media(max-width:410px){.theatre{padding:14px;gap:6px}.theatre h2{font-size:16px}.theatre button,.world .choose button,.scrub button{font-size:12px}.theatre button{padding:9px}.scrub b{min-width:9em;text-align:center;font-size:13px}}
+
+.seedset{display:flex;gap:3px;margin-top:10px}.seedset button{flex:1;padding:7px 0;font-size:13px}.seedset button:last-child{flex:2.7}.impact{margin-top:9px;font-size:14px;background:#ffecc9;padding:9px 12px;border-radius:10px}.world .paired{margin-bottom:18px}.paired strong{min-width:2.2em}.paired .row{justify-content:space-between}
