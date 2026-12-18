@@ -64,3 +64,65 @@ for key,event in data["events"].items():
     assert ranking==event["ranking"]
     print(key,leaves,"paths",len(event["matches"]),"matches",points)
 print("PASS public data consistency, not provider attestation")
+
+lock=(root/"open-plan.json").read_bytes()
+plan=json.loads(lock)
+evidence=(root/"model.json").read_bytes()
+model=json.loads(evidence)
+assert model["plan_sha256"]==hashlib.sha256(lock).hexdigest()=="02f531ab35ff14f5213846c13014ccfdf6eac244625121b01716b9bc56bf0ddc"
+assert plan["snapshot_sha256"]==hashlib.sha256(raw).hexdigest()
+assert plan["build"]==data["build"]
+lines=(root/"model.js").read_text("utf8").splitlines()
+assert lines[0]=="const OPEN="+evidence.decode()+";"
+assert json.loads(lines[1].removeprefix("const PLAN=").removesuffix(";"))==plan
+assert set(model)=={"plan_sha256","events"} and model["events"].keys()==plan["events"].keys()
+wins=draws=losses=calls=tokens=0
+for key in plan["order"]:
+    ev=model["events"][key]
+    assert set(ev)=={"games","revision","id","usage"}
+    assert ev["revision"]==plan["events"][key]["revision"]==data["events"][key]["revision"]
+    rounds=plan["events"][key]["rounds"]
+    assert len(ev["usage"])==2*rounds
+    for rec in ev["usage"]:
+        assert set(rec)=={"prompt_tokens","completion_tokens","total_tokens"}
+        assert all(type(x)==int and x>=0 for x in rec.values())
+        assert rec["prompt_tokens"]+rec["completion_tokens"]==rec["total_tokens"]
+        assert rec["prompt_tokens"]<=plan["input_reserve"] and rec["completion_tokens"]<=plan["max_output"]
+        calls+=1
+        tokens+=rec["total_tokens"]
+    for game,pair in zip(ev["games"],plan["schedule"],strict=True):
+        assert set(game)=={"seats","actions","scores","winner"} and game["seats"]==pair
+        path=""
+        assert len(game["actions"])==rounds
+        for picks,scores in zip(game["actions"],game["scores"],strict=True):
+            for view,slot,action in zip(tables[key][path]["views"],pair,picks,strict=True):
+                assert type(action)==int and action in view["legal"]
+                if slot!="A":
+                    assert action==view["rule"][plan["opponent"]]
+                path+=str(action)
+            assert scores==tables[key][path]["scores"]
+        x,y=tables[key][path]["scores"]
+        win=None if x==y else pair[int(y>x)]
+        assert win==game["winner"]
+        wins+=win=="A"
+        draws+=win is None
+        losses+=win==plan["opponent"]
+assert calls==plan["max_calls"]
+print(plan["model"],"vs",plan["opponent"],"W/D/L",wins,draws,losses,"calls",calls,"tokens",tokens)
+menus=json.loads((root/"menus.js").read_text().removeprefix("const MENUS=").removesuffix(";\n"))
+assert len(menus["paths"])==120
+for config,nodes in menus["paths"].items():
+    _,rounds,_,route,_=config.split("-")
+    assert "" in nodes
+    for path,pair in nodes.items():
+        assert len(pair)==2 and len(path)%2==0 and len(path)<int(rounds)*2
+        views=[menus["views"][idx] for idx in pair]
+        for side,view in zip(sides,views,strict=True):
+            assert all(x in view["legal"] for x in view["rule"].values())
+            if route in ("none", *sides) and route!=side:
+                assert not view["heard"]
+            for n,signal in zip(view["times"],view["heard"],strict=True):
+                assert n<=len(path)//2 and type(signal)==int and signal in (0,1)
+        if len(path)+2<2*int(rounds):
+            assert all(path+str(a)+str(b) in nodes for a,b in itertools.product(*(v["legal"] for v in views)))
+print("PASS 120 SDK menu variants")

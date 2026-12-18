@@ -1,0 +1,65 @@
+{
+  "format": "megumi-open/1",
+  "locked_utc": "2026-12-18T14:29:27.349595+00:00",
+  "snapshot_sha256": "f1c749d0332f3ad5be6212cd27d887c1aea79d00baf65578a62c55810ba4b2c3",
+  "build": {
+    "engine": {
+      "package": "megumi-engine",
+      "payload_sha256": "c24dd03b48391bac1671c8a7db1ed3828e81dd6fc78cf87b101ff94444286543",
+      "version": "2.0.0rc11",
+      "wheel_sha256": "9af6d8b76ef3d6b979a5935921495d496359ef19af90b1e986f6225d33e53749"
+    },
+    "sources": "fc6291ec91264aa2d44ee668262bc143c5aff7e4a4ca597b972cb91fef2945fb"
+  },
+  "model": "deepseek-flash",
+  "provider": "DeepSeek",
+  "thinking": "disabled",
+  "opponent": "signal:1",
+  "rule": "上轮对方用末招则选最后可用招，否则第一招",
+  "seed": 21,
+  "order": [
+    "port",
+    "flood",
+    "ring"
+  ],
+  "schedule": [
+    [
+      "A",
+      "signal:1"
+    ],
+    [
+      "signal:1",
+      "A"
+    ]
+  ],
+  "events": {
+    "flood": {
+      "revision": "bf7fdbe5364834d10f1a9b778a0b26b1c105537d5e42b040cf74200ed75ae875",
+      "rounds": 1
+    },
+    "port": {
+      "revision": "9905db62cb843eade696caa35492ee79b9ee5745143e93e070a40e3e28bb2ebc",
+      "rounds": 3
+    },
+    "ring": {
+      "revision": "43a6fc2b5f60c9d642081e0d9d4036e74b7bd6d9195e71b1bc749c643657f65b",
+      "rounds": 3
+    }
+  },
+  "max_calls": 14,
+  "input_reserve": 8192,
+  "max_output": 32,
+  "usd_per_million": [
+    0.3,
+    1.2
+  ],
+  "reserved_usd": 0.034944,
+  "limit_usd": 0.1,
+  "scoring": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "failure": "Stop failed pair, no retry or replacement. Retain incomplete records. No overall ranking unless all pairs complete.",
+  "scope": "One model versus one fixed rule. One home and away pair per public topic. No user submissions, model conversations or account identifiers."
+}

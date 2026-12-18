@@ -1,0 +1,75 @@
+"""Compile finite decision menus and seat signals for static authors, using rc11."""
+import json
+import os
+import sys
+from pathlib import Path
+from itertools import product
+os.environ["MEGUMI_SANDBOX_MODE"]="1"
+from megumi_benchmark.arena import Topic,RULES,SIDES,stamp
+from megumi_benchmark.play import compile_world, choose, PrivateReports, episode
+
+def compile_prefixes(size,rounds,limit,route,seed):
+    t=Topic(title="public template",moves=list("abc")[:size],scores=[[0]*size for _ in range(size)],
+            rounds=rounds,limit=limit,seed=seed)
+    card=t.card()
+    for edge in card.world["edges"]:
+        edge["detection"]=0.6 if route=="fog" else int(route in ("both",edge["target"]))
+    w=compile_world(card,"native")
+    paths={}
+    todo={""}
+    while todo:
+        trial=todo.pop()
+        path=""
+        pair=""
+        views=[]
+        def pick(driver,p):
+            nonlocal pair
+            assert p["role"]==SIDES[len(pair)]
+            ids={k:int(v[0][-1]) for k,v in p["choices"].items()}
+            info=p["info"]
+            obs=info["observations"]
+            assert all(a[0]<info["turn"] for a in obs)
+            views.append(dict(legal=list(ids.values()),left=info["budget"][info["resource_names"].index("power")],
+                          heard=[x[-1] for x in obs],times=[x[0]+1 for x in obs],
+                          rule={k:ids[choose(k,p,None)] for k in RULES}))
+            j=len(path)+len(pair)
+            target=int(trial[j]) if j<len(trial) else next(iter(ids.values()))
+            pair+=str(target)
+            return next(k for k,v in ids.items() if v==target)
+        def settled(n,steps,state):
+            nonlocal path,pair,views
+            assert pair=="".join(s["actual"][0][-1] for s in steps)
+            if path in paths:
+                assert paths[path]==views
+            else:
+                paths[path]=views
+                if n+1<rounds:
+                    todo.update(path+str(a)+str(b) for a,b in product(*(v["legal"] for v in views)))
+            todo.discard(path)
+            path+=pair
+            pair=""
+            views=[]
+        episode(card,w,"native",seed,dict.fromkeys(SIDES,"first"),select=pick,
+                reports=PrivateReports(None,None,{}),on_round=settled)
+    return paths
+
+def dumps(x):
+    return json.dumps(x,sort_keys=True,separators=(",",":"))
+
+if __name__=="__main__":
+    assert __debug__ and stamp()["engine"]["version"]=="2.0.0rc11"
+    out=Path(sys.argv[1])
+    pool={}
+    catalog={}
+    for size in (2,3):
+        for rounds in (1,2,3):
+            for limit in range(1,rounds+1):
+                for seed in (21,42):
+                    for route in ("both","red","blue","none","fog"):
+                        nodes=compile_prefixes(size,rounds,limit,route,seed)
+                        keys={}
+                        for path,pair in sorted(nodes.items()):
+                            keys[path]=[pool.setdefault(dumps(v),len(pool)) for v in pair]
+                        catalog[f"{size}-{rounds}-{limit}-{route}-{seed}"]=keys
+                print(size,rounds,limit,len(catalog),flush=True)
+    out.write_bytes(("const MENUS="+dumps(dict(views=list(map(json.loads,pool)),paths=catalog))+";\n").encode())

@@ -1,0 +1,44 @@
+"""Publish a whitelisted result from the host ledger. No provider calls or imports of submitted results."""
+import json
+import hashlib
+from pathlib import Path
+import os
+import sys
+
+os.environ["MEGUMI_SANDBOX_MODE"]="1"
+from megumi_benchmark.arena_judge import Referee, schedule
+from megumi_benchmark.arena import Topic, stamp
+
+lock=Path(__file__).with_name("open-plan.json")
+sha=lambda b:hashlib.sha256(b).hexdigest()
+assert __debug__ and sha(lock.read_bytes())=="02f531ab35ff14f5213846c13014ccfdf6eac244625121b01716b9bc56bf0ddc"
+plan=json.loads(lock.read_bytes())
+root,out=map(Path,sys.argv[1:])
+assert sha((out/"snapshot.json").read_bytes())==plan["snapshot_sha256"] and plan["build"]==stamp()
+j=Referee(root)
+public=dict(plan_sha256=sha(lock.read_bytes()),events={})
+for name in plan["order"]:
+    k=(root/(name+".id")).read_text()
+    r=j.review(k)
+    assert not r["mock"] and not r["practice"] and r["models"]=={"A":plan["model"]}
+    assert r["revision"]==plan["events"][name]["revision"] and r["topic"]["seed"]==plan["seed"]
+    assert r["calls"]==2*r["topic"]["rounds"]
+    games=[]
+    assert r["status"]=="complete" and len(r["matches"])==2
+    for m,seats in zip(r["matches"],plan["schedule"],strict=True):
+        assert [m["seats"][s] for s in ("red","blue")]==seats
+        moves=r["topic"]["moves"]
+        actions=[[moves.index(f["seats"][s]["action"]) for s in ("red","blue")] for f in m["rounds"]]
+        games.append(dict(seats=seats,actions=actions,
+                          scores=[[f["score"][s] for s in ("red","blue")] for f in m["rounds"]],winner=m["winner"]))
+    usage=[]
+    for u in r["usage"]:
+        assert u["slot"]=="A" and u["status"]==200 and u["stage"]=="legal"
+        usage.append({key:u[key] for key in ("prompt_tokens","completion_tokens","total_tokens")})
+    public["events"][name]=dict(id=k,revision=r["revision"],games=games,usage=usage)
+    print(name,[(g["winner"],g["scores"][-1]) for g in games],sum(u["total_tokens"] for u in usage))
+assert sum(len(x["usage"]) for x in public["events"].values())==plan["max_calls"]
+(out/"open-plan.json").write_bytes(lock.read_bytes())
+d=json.dumps(public,sort_keys=True,ensure_ascii=False,separators=(",",":"))
+(out/"model.json").write_bytes(d.encode())
+(out/"model.js").write_bytes(("const OPEN="+d+";\nconst PLAN="+json.dumps(plan,sort_keys=True,ensure_ascii=False,separators=(",",":"))+";\n").encode())
