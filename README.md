@@ -4,7 +4,7 @@
 
 ## 安装与验收
 
-请在仓库根目录使用全新 Python 3.13 虚拟环境。首次运行 bootstrap.py 下载并校验 S1 wheel 和输入样例，之后可用 --offline 检查本地缓存。无需克隆引擎或启动桌面服务。
+请在仓库根目录使用全新 Python 3.13 虚拟环境。首次运行 bootstrap.py 下载并校验 [Engine 1.1.0](https://github.com/qy-777/megumi/releases/tag/engine-v1.1.0) wheel 和独立锁定的 1.0.0 参考样例，之后可用 --offline 检查本地缓存。无需克隆引擎或启动桌面服务。
 
 ~~~sh
 python -I bootstrap.py

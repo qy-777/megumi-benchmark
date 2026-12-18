@@ -11,8 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_installed_engine_matches_release():
-    wheel, = (ROOT / "vendor").glob("*.whl")
     lock = json.loads(Path(identity.__file__).with_name("engine.lock.json").read_bytes())
+    wheel = ROOT / "vendor" / lock["wheel"]
+    from megumi import parse_interventions
+    assert parse_interventions([dict(op="clamp_budget", actor=0, amount=1)]).ops[0].active(0)
+    assert lock["version"] == "1.1.0"
+    assert (ROOT / "requirements-sdk.txt").read_text().strip() == (
+        f"./vendor/{wheel.name} --hash=sha256:{lock['wheel_sha256']}"
+    )
     assert lock["wheel_sha256"] == sha256(wheel.read_bytes()).hexdigest()
     with ZipFile(wheel) as z:
         assert lock["files"] == {p: sha256(z.read(p)).hexdigest() for p in z.namelist()
@@ -79,3 +85,68 @@ def test_release_inputs_are_not_vendored():
         ["git", "ls-files", "--", *['vendor', 'examples/probe.yaml']], cwd=root, text=True
     )
     assert tracked.splitlines() == []
+
+
+def _private_sdk_access(source):
+    """Inspect imports and their local aliases without importing the inspected code."""
+    nodes = list(ast.walk(ast.parse(source)))
+    aliases = set()
+    loaders = {"__import__", "importlib.import_module"}
+    for node in nodes:
+        if not isinstance(node, (ast.Import, ast.ImportFrom)) or getattr(node, "level", 0):
+            continue
+        for item in node.names:
+            name = f"{node.module}.{item.name}" if isinstance(node, ast.ImportFrom) else item.name
+            if name == "importlib.import_module":
+                loaders.add(item.asname or item.name)
+            elif name == "importlib" and item.asname:
+                loaders.add(item.asname + ".import_module")
+            if name.split(".")[0] not in {"megumi", "megumi_run_tools"}:
+                continue
+            if any(part.startswith("_") or part == "*" for part in name.split(".")):
+                yield node.lineno, name
+            aliases.add(item.asname or item.name.split(".")[0])
+
+    for node in nodes:
+        if isinstance(node, ast.Attribute):
+            base, member = node.value, node.attr
+        elif isinstance(node, ast.Call) and node.args:
+            name = ast.unparse(node.func)
+            if name in loaders:
+                target = getattr(node.args[0], "value", None)
+                if isinstance(target, str) and target.split(".")[0] in {"megumi", "megumi_run_tools"}:
+                    yield node.lineno, target  # SDK imports must be statically reviewable.
+                continue
+            if name != "getattr" or len(node.args) < 2:
+                continue
+            base, member = node.args[0], getattr(node.args[1], "value", None)
+        else:
+            continue
+        if not isinstance(member, str) or not member.startswith("_") or member in {"__file__", "__name__"}:
+            continue
+        while isinstance(base, ast.Attribute):
+            base = base.value
+        if isinstance(base, ast.Name) and base.id in aliases:
+            yield node.lineno, member
+
+
+@pytest.mark.parametrize("source", [
+    "from megumi.runtime.adapter import _private as public",
+    "import megumi.runtime._private as public",
+    "from megumi.runtime import adapter as sdk\nsdk._private()",
+    "import megumi as sdk\nsdk.runtime.adapter._private()",
+    "import megumi_run_tools as tools\ngetattr(tools, '_private')",
+    "from megumi import *",
+    "from importlib import import_module as load\nload('megumi._internal')",
+])
+def test_private_sdk_access_is_detected(source):
+    assert list(_private_sdk_access(source))
+    assert not list(_private_sdk_access("from megumi import parse_interventions as parse\nparse([])"))
+
+
+def test_public_sdk_boundary():
+    files = [ROOT / "bootstrap.py"]
+    for folder in ("src", "suites", "tests"):
+        files.extend((ROOT / folder).rglob("*.py"))
+    for file in files:
+        assert not list(_private_sdk_access(file.read_text("utf8"))), file
