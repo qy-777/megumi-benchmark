@@ -1,0 +1,129 @@
+"""Build public, synthetic decision tables using the installed rc11 Benchmark wheel."""
+import argparse
+import hashlib
+from itertools import product
+import json
+import os
+from pathlib import Path
+import tempfile
+
+os.environ["MEGUMI_SANDBOX_MODE"] = "1"
+from megumi_benchmark.arena import FUND, RING, RULES, SIDES, Topic, stamp
+from megumi_benchmark.arena_judge import Referee, qualify
+from megumi_benchmark.play import PrivateReports, choose, compile_world, episode
+
+PORT = dict(title="港口抢单",moves=["稳价","降价","空运"],scores=[[3,0,1],[4,1,0],[5,4,1]],rounds=3,limit=1,seed=21)
+GAMES = {"port":PORT, "flood":FUND, "ring":RING}
+
+
+def encode(v):
+    return json.dumps(v, sort_keys=True, ensure_ascii=False, separators=(",",":"), allow_nan=False)
+
+
+def decision_table(topic):
+    """Execute every terminal path. Never compute a legal menu, signal, score or debit here."""
+    c = topic.card()
+    w = compile_world(c,"native")
+    nodes = {}
+    pending = {""}
+    done = set()
+    while pending:
+        proposed = min(pending)
+        pending.remove(proposed)
+        at = ""
+        menu = []
+        pair = ""
+
+        def select(driver, packet):
+            nonlocal pair
+            assert packet["role"]==SIDES[len(pair)]
+            options = packet["choices"]
+            ids = {k:int(v[0][-1]) for k,v in options.items()}
+            info = packet["info"]
+            assert not info["visible"]
+            view = dict(legal=list(ids.values()),left=info["budget"][info["resource_names"].index("power")],
+                        heard=[x[-1] for x in info["observations"]],
+                        rule={k:ids[choose(k,packet,None)] for k in RULES})
+            menu.append(view)
+            j = len(at)+len(pair)
+            action = int(proposed[j]) if j<len(proposed) else view["legal"][0]
+            pair += str(action)
+            key, = [k for k,v in ids.items() if v==action]
+            return key
+
+        def settled(n,steps,state):
+            nonlocal at,pair,menu
+            assert n*2==len(at) and len(pair)==2
+            assert pair=="".join(s["actual"][0][-1] for s in steps)
+            node=nodes.setdefault(at,{})
+            if "views" in node:
+                assert node["views"]==menu
+            else:
+                node["views"]=menu
+                for a,b in product(*(s["legal"] for s in menu)):
+                    pending.add(at+str(a)+str(b))
+            at+=pair
+            pending.discard(at)
+            scores=[state[k] for k in SIDES]
+            new=nodes.setdefault(at,dict(scores=scores))
+            assert new["scores"]==scores
+            pair,menu="",[]
+
+        row=episode(c,w,"native",topic.seed,dict.fromkeys(SIDES,"first"),select=select,
+                    reports=PrivateReports(None,None,{}),on_round=settled)
+        assert len(at)==2*topic.rounds and at not in done
+        assert nodes[at]["scores"]==[row["outcome"][s] for s in SIDES]
+        done.add(at)
+    return nodes,len(done)
+
+
+def check_replays(t,matches,nodes):
+    for m in matches:
+        path=""
+        for frame in m["rounds"]:
+            for side,view in zip(SIDES,nodes[path]["views"],strict=True):
+                seat=frame["seats"][side]
+                i=view["rule"][m["seats"][side]]
+                assert [t.moves[x] for x in view["legal"]]==seat["legal"]
+                assert t.moves[i]==seat["action"] and seat["power"]==view["left"]
+                assert (view["heard"][-1] if view["heard"] else None)==seat["signal"]
+                path+=str(i)
+            assert nodes[path]["scores"]==[frame["score"][s] for s in SIDES]
+
+
+def build(out,work):
+    info=stamp()
+    if info["engine"]["version"]!="2.0.0rc11" or not __debug__:
+        raise ValueError("Use verified rc11 without -O")
+    referee=Referee(work)
+    snapshot=dict(format=1,build=info,drivers=RULES,events={})
+    tables={}
+    for key,raw in GAMES.items():
+        t=Topic(**raw)
+        plan=qualify(t,list(RULES),False)
+        assert not plan["calls"]
+        ticket=referee.start(plan)
+        referee.run(ticket,lambda _:None)
+        r=referee.review(ticket)
+        assert r["status"]=="complete" and not r["practice"] and not r["mock"] and not r["usage"]
+        table,count=decision_table(t)
+        check_replays(t,r["matches"],table)
+        snapshot["events"][key]={k:r[k] for k in ("topic","revision","id","matches","ranking")}
+        snapshot["events"][key]["paths"]=count
+        tables[key]=table
+        print(key,count,"paths",len(r["matches"]),"games",r["ranking"],flush=True)
+    out.mkdir(parents=True,exist_ok=True)
+    raw=encode(snapshot).encode()
+    (out/"snapshot.json").write_bytes(raw)
+    (out/"games.js").write_bytes(("const SNAP="+raw.decode()+";\nconst TABLE="+encode(tables)+";\nconst SNAP_HASH='"+
+                                  hashlib.sha256(raw).hexdigest()+"';\n").encode())
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("output",type=Path)
+    p.add_argument("--work",type=Path,required=True,help="new private referee folder outside public output")
+    a=p.parse_args()
+    if a.work.exists() or a.work.resolve().is_relative_to(a.output.resolve()):
+        p.error("new private work folder required")
+    build(a.output,a.work)
