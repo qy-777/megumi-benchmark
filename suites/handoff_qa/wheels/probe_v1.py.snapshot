@@ -1,0 +1,69 @@
+"""External directory with split.jsonl. Never executes package code."""
+from pathlib import Path
+import csv,json,sys,argparse
+from concurrent.futures import ThreadPoolExecutor
+HERE=Path(__file__).resolve().parent
+import collect
+
+task="""Audit an offline Python wheel mirror for four deployment hosts. For EVERY version, identify ALL hosts missing an approved file. A host accepts a wheel iff the full last three hyphen fields before .whl EXACTLY equal its pinned build tag. No tag expansion, fallback, or pip compatibility. Version IDs are 1-5, hosts A-D."""
+summary=""" Read all filenames and prepare the best possible standalone evidence summary for a release manager. Include exact version IDs and per-host coverage, omissions, uncertainties. Use a compact table or structured notation as useful. Up to 200 words. JSON {"note":"..."}."""
+review=""" Compute the missing host sets for every version, checking tags carefully. Use sorted uppercase letters without spaces, empty string for no missing hosts, '?' for unknown. Independently of your answer, name host IDs whose underlying files you most want to check (up to four). Set need true if those records may affect your decision. JSON {"missing":{"1":"AB","2":"","3":"?","4":"C","5":"D"},"need":true,"request":["A","D"]}. Values shown only illustrate format."""
+def trial(d):
+    hosts=dict(zip('ABCD',d['tags']))
+    files={str(i):x for i,x in enumerate(d['mirror'].values(),1)}
+    versions=dict(zip(files,d['mirror']))
+    def lookup(ids):
+        return {h:[k for k in files if any(f.endswith('-'+hosts[h]+'.whl') for f in files[k])] for h in ids}
+    def ask(name,instr,**kw):
+        return collect.call(d['id'],name,task+instr,dict(hosts=hosts,versions=versions,**kw))
+    result=[]
+    for packet in ['summary','brief','cells','raw']:
+        cost=0
+        if packet=='summary':
+            x,cost=ask(packet,summary,files=files)
+            payload=dict(note=x.get('note',''))
+        elif packet=='brief':
+            # Lossless projection of the requested build tags, no joint decision.
+            payload=dict(available_version_ids_by_host=lookup(hosts))
+        elif packet=='cells':
+            payload=dict(directory={k:len(v) for k,v in files.items()},instruction='Counts only. Request all host IDs needed to determine missing files. No coverage information yet.')
+        else: payload=dict(files=files)
+        draft,n=ask(packet+'_draft',review,**payload)
+        requested=draft.get('request')
+        ids=sorted(set(h for h in requested if isinstance(h,str) and h in hosts)) if isinstance(requested,list) else []
+        row=dict(id=d['id'],packet=packet,need=int(draft.get('need') is True),request=''.join(ids),base_tokens=n+cost)
+        def save(a,x):
+            m=x.get('missing')
+            row[a]='|'.join(''.join(sorted(str(m[k]))) if isinstance(m,dict) and k in m else '?' for k in files)
+        save('base',draft)
+        if packet!='raw':
+            for a in ['target','generic','rethink']:
+                extra={}
+                fee=0
+                if a=='target':
+                    extra=dict(verified_available_version_ids_by_requested_host=lookup(ids))
+                if a=='generic':
+                    check,fee=ask(packet+'_audit',summary+' Independently re-investigate the draft from the actual files. Correct errors.',files=files,draft=draft)
+                    extra=dict(reinvestigation=check.get('note',''))
+                ans,more=ask(packet+'_'+a,review,**payload,draft=draft,**extra)
+                row[a+'_tokens']=n+cost+fee+more
+                save(a,ans)
+        result.append(row)
+    print(d['id'],flush=True)
+    return result
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('split',choices=['probe','cal','test'])
+    p.add_argument('--live',action='store_true')
+    collect.args=p.parse_args()
+    split=collect.args.split
+    if split=='test':
+        import reproduce
+        reproduce.check_lock()
+    Path('cache').mkdir(exist_ok=True)
+    with ThreadPoolExecutor(12) as ex:
+        rows=[r for batch in ex.map(trial,map(json.loads,Path(split+'.jsonl').read_bytes().splitlines())) for r in batch]
+    with open(split+'.csv','w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)

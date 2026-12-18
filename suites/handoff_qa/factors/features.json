@@ -1,0 +1,514 @@
+{
+ "2hop__103889_86452": {
+  "answer_present": false,
+  "cited": 0,
+  "conf": "",
+  "masked": 27,
+  "schema": 86,
+  "summary": 0
+ },
+ "2hop__13986_40169": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1162,
+  "schema": 1437,
+  "summary": 648
+ },
+ "2hop__145203_34088": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1064,
+  "schema": 1465,
+  "summary": 545
+ },
+ "2hop__145288_502838": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 672,
+  "schema": 989,
+  "summary": 749
+ },
+ "2hop__151455_120171": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1209,
+  "schema": 1514,
+  "summary": 553
+ },
+ "2hop__160092_80144": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1843,
+  "schema": 2184,
+  "summary": 614
+ },
+ "2hop__160151_23241": {
+  "answer_present": false,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1544,
+  "schema": 1857,
+  "summary": 552
+ },
+ "2hop__166484_798067": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 663,
+  "schema": 1070,
+  "summary": 651
+ },
+ "2hop__19007_60935": {
+  "answer_present": false,
+  "cited": 0,
+  "conf": "",
+  "masked": 27,
+  "schema": 86,
+  "summary": 0
+ },
+ "2hop__196348_150107": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1099,
+  "schema": 1527,
+  "summary": 720
+ },
+ "2hop__21103_16335": {
+  "answer_present": false,
+  "cited": 0,
+  "conf": "",
+  "masked": 27,
+  "schema": 86,
+  "summary": 0
+ },
+ "2hop__22885_36240": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1067,
+  "schema": 1501,
+  "summary": 716
+ },
+ "2hop__23459_35124": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1078,
+  "schema": 1558,
+  "summary": 621
+ },
+ "2hop__278022_71701": {
+  "answer_present": false,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1154,
+  "schema": 1540,
+  "summary": 598
+ },
+ "2hop__29873_679424": {
+  "answer_present": false,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1207,
+  "schema": 1463,
+  "summary": 576
+ },
+ "2hop__30032_46621": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1086,
+  "schema": 1507,
+  "summary": 747
+ },
+ "2hop__31995_8583": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1452,
+  "schema": 1745,
+  "summary": 518
+ },
+ "2hop__342746_679190": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 812,
+  "schema": 1234,
+  "summary": 517
+ },
+ "2hop__345_59409": {
+  "answer_present": false,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1091,
+  "schema": 1644,
+  "summary": 643
+ },
+ "2hop__364489_861485": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1010,
+  "schema": 1368,
+  "summary": 619
+ },
+ "2hop__367336_97805": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 2001,
+  "schema": 2427,
+  "summary": 836
+ },
+ "2hop__37097_86208": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1192,
+  "schema": 1613,
+  "summary": 621
+ },
+ "2hop__37765_85990": {
+  "answer_present": false,
+  "cited": 1,
+  "conf": "medium",
+  "masked": 1510,
+  "schema": 1946,
+  "summary": 672
+ },
+ "2hop__38229_84500": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1102,
+  "schema": 1345,
+  "summary": 683
+ },
+ "2hop__40270_11402": {
+  "answer_present": false,
+  "cited": 1,
+  "conf": "low",
+  "masked": 1654,
+  "schema": 2262,
+  "summary": 769
+ },
+ "2hop__412633_15781": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1655,
+  "schema": 2097,
+  "summary": 604
+ },
+ "2hop__42747_83837": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 532,
+  "schema": 840,
+  "summary": 492
+ },
+ "2hop__446324_620302": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 561,
+  "schema": 782,
+  "summary": 417
+ },
+ "2hop__44652_165532": {
+  "answer_present": false,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 572,
+  "schema": 856,
+  "summary": 469
+ },
+ "2hop__450608_373421": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1307,
+  "schema": 1592,
+  "summary": 633
+ },
+ "2hop__475070_532404": {
+  "answer_present": false,
+  "cited": 2,
+  "conf": "high",
+  "masked": 983,
+  "schema": 1321,
+  "summary": 610
+ },
+ "2hop__47808_198548": {
+  "answer_present": true,
+  "cited": 1,
+  "conf": "medium",
+  "masked": 917,
+  "schema": 1391,
+  "summary": 632
+ },
+ "2hop__486314_544665": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1155,
+  "schema": 1796,
+  "summary": 790
+ },
+ "2hop__528263_865831": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 745,
+  "schema": 1018,
+  "summary": 528
+ },
+ "2hop__554145_88622": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 891,
+  "schema": 1304,
+  "summary": 608
+ },
+ "2hop__557496_57594": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1743,
+  "schema": 2229,
+  "summary": 871
+ },
+ "2hop__56270_68396": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1323,
+  "schema": 1908,
+  "summary": 667
+ },
+ "2hop__56806_7298": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1395,
+  "schema": 1742,
+  "summary": 692
+ },
+ "2hop__574419_270105": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 727,
+  "schema": 1031,
+  "summary": 595
+ },
+ "2hop__580231_162399": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 583,
+  "schema": 798,
+  "summary": 386
+ },
+ "2hop__586343_83289": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1490,
+  "schema": 1759,
+  "summary": 467
+ },
+ "2hop__593397_224832": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "low",
+  "masked": 2095,
+  "schema": 2466,
+  "summary": 801
+ },
+ "2hop__60001_512508": {
+  "answer_present": false,
+  "cited": 1,
+  "conf": "medium",
+  "masked": 1408,
+  "schema": 1781,
+  "summary": 476
+ },
+ "2hop__622308_61845": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "low",
+  "masked": 1264,
+  "schema": 1708,
+  "summary": 712
+ },
+ "2hop__6265_718451": {
+  "answer_present": false,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1238,
+  "schema": 1641,
+  "summary": 610
+ },
+ "2hop__62823_654855": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1260,
+  "schema": 1642,
+  "summary": 650
+ },
+ "2hop__639445_567836": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 976,
+  "schema": 1233,
+  "summary": 473
+ },
+ "2hop__646493_5385": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "low",
+  "masked": 906,
+  "schema": 1297,
+  "summary": 618
+ },
+ "2hop__656411_345851": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1095,
+  "schema": 1404,
+  "summary": 631
+ },
+ "2hop__693157_131890": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1103,
+  "schema": 1375,
+  "summary": 453
+ },
+ "2hop__6956_192417": {
+  "answer_present": true,
+  "cited": 1,
+  "conf": "high",
+  "masked": 978,
+  "schema": 1409,
+  "summary": 548
+ },
+ "2hop__697729_576069": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 922,
+  "schema": 1252,
+  "summary": 680
+ },
+ "2hop__697790_864352": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 970,
+  "schema": 1257,
+  "summary": 628
+ },
+ "2hop__71871_494136": {
+  "answer_present": false,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 796,
+  "schema": 1222,
+  "summary": 628
+ },
+ "2hop__749997_96912": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1041,
+  "schema": 1520,
+  "summary": 598
+ },
+ "2hop__77832_159673": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1037,
+  "schema": 1277,
+  "summary": 438
+ },
+ "2hop__821368_14251": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1136,
+  "schema": 1441,
+  "summary": 570
+ },
+ "2hop__82669_768138": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 793,
+  "schema": 1151,
+  "summary": 490
+ },
+ "2hop__827940_277334": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 864,
+  "schema": 1216,
+  "summary": 543
+ },
+ "2hop__83489_747874": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 1051,
+  "schema": 1439,
+  "summary": 558
+ },
+ "2hop__9238_9237": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "medium",
+  "masked": 777,
+  "schema": 1082,
+  "summary": 561
+ },
+ "2hop__92590_43786": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1255,
+  "schema": 1491,
+  "summary": 485
+ },
+ "2hop__9512_36630": {
+  "answer_present": false,
+  "cited": 0,
+  "conf": "",
+  "masked": 27,
+  "schema": 86,
+  "summary": 0
+ },
+ "2hop__95878_88628": {
+  "answer_present": true,
+  "cited": 2,
+  "conf": "high",
+  "masked": 1181,
+  "schema": 1554,
+  "summary": 530
+ }
+}

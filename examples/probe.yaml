@@ -1,0 +1,11 @@
+rounds: 3
+actors:
+  sender: {budget: {slot: 2}, actions: [send, idle]}
+  receiver: {budget: 0, actions: [idle]}
+actions:
+  - {id: send, signal: 1, cost: {slot: 1}}
+  - {id: idle, idle: true, cost: {slot: 0}}
+edges:
+  - {source: sender, target: receiver, detection: 1}
+noise: [1, 1, 1]
+controls: {visibility: 1, verification: 0, audit: 0}

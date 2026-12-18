@@ -1,0 +1,112 @@
+"""Run in an external directory with hop.jsonl. Credentials via environment only."""
+from pathlib import Path
+import argparse, csv, json, re, math, sys, threading, time, string
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+ROOT=Path(__file__).resolve().parent
+import collect
+from collect import sha
+URL='https://huggingface.co/datasets/dgslibisey/MuSiQue/resolve/c8f4f8c9465fb69d31a8eae894c3fd509c4ca321/musique_ans_v1.0_dev.jsonl'
+DIGEST='15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b'
+def words(s):
+    return set(re.findall('[a-z0-9]+',s.lower()))-set('the a an for of who what in is which when did was how where and to at on that by'.split())
+
+def normalize(s):
+    s=str(s or '').lower().translate(str.maketrans('','',string.punctuation))
+    return ' '.join(re.sub(r'\b(a|the|an)\b',' ',s).split())
+
+def pool():
+    if not Path('hop.jsonl').exists():
+        import urllib.request
+        Path('hop.jsonl').write_bytes(urllib.request.urlopen(URL,timeout=120).read())
+    source=Path('hop.jsonl').read_bytes()
+    assert sha(source)==DIGEST
+    used=set()
+    for line in sorted(source.splitlines(),key=lambda l:sha(b'pilot-v2'+json.loads(l)['id'].encode())):
+        d=json.loads(line)
+        ids=set(d['id'].split('__')[1].split('_'))
+        if d['id'][0] not in '34' or ids&used or not d['answerable']: continue
+        used.update(ids)
+        yield d
+
+def trial(d):
+    key=d['id']
+    q=d['question']
+    docs={str(i):p['title']+' | '+p['paragraph_text'] for i,p in enumerate(d['paragraphs'])}
+    titles={k:v.split(' | ')[0] for k,v in docs.items()}
+    tokens={k:words(v) for k,v in docs.items()}
+    df=Counter(w for s in tokens.values() for w in s)
+    def rank(query):
+        def relevance(k):
+            return sum(math.log(21/df[w])*(1+2*(w in words(titles[k]))) for w in words(query)&tokens[k])
+        return sorted(docs,key=relevance,reverse=True)
+    first=rank(q)[:4]
+    pick=lambda keys:{k:docs[k] for k in keys}
+    ref={normalize(a) for a in [d['answer']]+d['answer_aliases']}
+    solve='Solve the original multi-hop query. Verify every link, disambiguate names and dates. Give the shortest exact answer span, or null if unsupported. Also identify a missing fact and choose up to 4 document IDs to read next if available. JSON {"reason":"short chain","answer":"span","need":true or false,"query":"specific missing fact","ids":["1"]}.'
+    write='Research this multi-hop question for another solver. You have the complete dossier. Provide a high-quality self-contained summary with every relevant link, exact entity names, dates, qualifications, ambiguities and the likely answer. Up to 200 words. JSON {"note":"..."}.'
+    result=[]
+    def ask(name,prompt,**kw):
+        return collect.call(key,name,prompt,dict(question=q,**kw))
+    def grade(ans):
+        x=normalize(ans.get('answer'))
+        return 'hold' if not x or x in ('unknown','null') else 'correct' if x in ref else 'error'
+    for packet in ['summary','brief','cells','raw']:
+        fee=0
+        visible=[]
+        if packet in ('summary','brief'):
+            text,fee=ask(packet,write.replace('200','50' if packet=='brief' else '200'),source=docs)
+            payload={'summary':text.get('note','')}
+        elif packet=='cells':
+            visible=first
+            payload={'excerpts':pick(first),'other_titles':{k:v for k,v in titles.items() if k not in first}}
+        else:
+            visible=list(docs)
+            payload={'source':docs}
+        draft,cost=ask(packet+'_answer',solve,**payload)
+        row=dict(id=key,packet=packet,need=int(draft.get('need') is True),base=grade(draft),
+                 base_tokens=fee+cost,first=' '.join(visible))
+        if packet=='raw':
+            result.append(row)
+            continue
+        ids=draft.get('ids')
+        chosen=[str(k) for k in ids if str(k) in docs and str(k) not in visible] if isinstance(ids,list) else []
+        candidates=chosen+rank(str(draft.get('query',''))+' '+str(draft.get('reason','')))
+        targeted=[k for k in dict.fromkeys(candidates) if k not in visible][:4]
+        generic=[k for k in rank(q) if k not in visible][:4]
+        for arm in ('target','generic','rethink'):
+            keys=targeted if arm=='target' else generic
+            extra={}
+            add=0
+            if arm=='rethink':
+                new,add=ask(packet+'_review','Reinvestigate from scratch against all original documents. Test the draft for mistaken links and omissions. Cite corrections with IDs and exact evidence. JSON {"note":"up to 160 words"}.',draft=draft,source=docs)
+                extra={'independent_review':new.get('note','')}
+            else:
+                extra={'new_records':pick(keys)}
+            reply,n=ask(packet+'_'+arm,solve,**payload,draft=draft,**extra)
+            row[arm]=grade(reply)
+            row[arm+'_tokens']=fee+cost+add+n
+        row.update(target_ids=' '.join(targeted),generic_ids=' '.join(generic))
+        result.append(row)
+    print(key,flush=True)
+    return result
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('split',choices=['probe','cal','test'])
+    p.add_argument('--live',action='store_true')
+    collect.args=p.parse_args()
+    split=collect.args.split
+    if split=='test':
+        import reproduce
+        reproduce.check_lock()
+    Path('cache').mkdir(exist_ok=True)
+    start,end={'probe':(0,15),'cal':(15,45),'test':(45,105)}[split]
+    tasks=list(pool())[start:end]
+    assert len(tasks)==end-start
+    with ThreadPoolExecutor(12) as ex:
+        rows=[r for batch in ex.map(trial,tasks) for r in batch]
+    with open(split+'.csv','w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)

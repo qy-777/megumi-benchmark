@@ -1,0 +1,4 @@
+id,summary_grade,choice_grade,requested,diagnosis
+2hop__67057_52871,error,correct,1,Same calendar date with different word order
+2hop__29368_29376,error,correct,0,Both identify the death of Lyons but one answer omits year and adds full name
+2hop__683203_72813,hold,correct,0,Shared name does not verify identity of performer and character

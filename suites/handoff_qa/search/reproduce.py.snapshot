@@ -1,0 +1,67 @@
+"""python reproduce.py [--lock | --engine]. Run next to the CSVs."""
+from pathlib import Path
+from itertools import product
+from collections import defaultdict
+import sys,csv,hashlib,json,math
+HERE=Path(__file__).resolve().parent
+acts=['base','target','generic','rethink']
+rules=list(product(['summary','cells','brief'],acts,acts))+[('raw','base','base')]
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(split,n):
+    d=defaultdict(dict)
+    with open(split+'.csv') as stream:
+        for r in csv.DictReader(stream):
+            assert r['packet'] not in d[r['id']]
+            d[r['id']][r['packet']]=r
+    assert len(d)==n and all(len(x)==4 for x in d.values())
+    return d
+def execute(case,rule,engine):
+    r=case[rule[0]]
+    a=rule[1+int(r['need'])]
+    if engine:
+        from run import decide
+        assert decide(case,rule)==(r,a)
+    return r[a],int(r[a+'_tokens']),a
+def stats(data,rule,engine=False):
+    rows=[execute(c,rule,engine) for c in data.values()]
+    return dict(correct=sum(s=='correct' for s,t,a in rows),error=sum(s=='error' for s,t,a in rows),
+        hold=sum(s=='hold' for s,t,a in rows),tokens=sum(t for s,t,a in rows))
+def forecast(engine):
+    table=read('cal',30)
+    values={'/'.join(r):stats(table,r,engine) for r in rules}
+    cap=values['raw/base/base']['tokens']*.75
+    ranking=sorted(values,key=lambda k:(values[k]['tokens']>cap,-values[k]['correct'],values[k]['error'],values[k]['tokens'],k))
+    files=[HERE/'reproduce.py',HERE/'collect_hops.py',HERE.parent/'evidence'/'collect.py',HERE.parent/'evidence'/'run.py',Path('cal.csv'),Path('probe.csv')]
+    return dict(files={p.name:digest(p) for p in files},rank=ranking,chosen=ranking[0],cal=values)
+def check_lock(engine=False):
+    lock=json.loads(Path('lock.json').read_bytes())
+    assert forecast(engine)==lock
+    return lock
+def ids(d):
+    return {n for k in d for n in k.split('__')[1].split('_')}
+def evaluate(engine=False):
+    lock=check_lock(engine)
+    t=read('test',60)
+    p,c=read('probe',15),read('cal',30)
+    assert not (ids(t)&(ids(p)|ids(c)) or ids(p)&ids(c))
+    print('lock',digest(Path('lock.json')),'test',digest(Path('test.csv')))
+    for k in ['summary/base/base','raw/base/base','summary/target/target','cells/target/target',lock['chosen']]:
+        rule=k.split('/')
+        v=stats(t,rule,engine)
+        wins=[]; losses=[]
+        for i,x in t.items():
+            a=execute(x,rule,False)[0]=='correct'
+            b=x['summary']['base']=='correct'
+            if a!=b: (wins if a else losses).append(i)
+        n=len(wins)+len(losses)
+        prob=min(1,2*sum(math.comb(n,j) for j in range(min(len(wins),len(losses))+1))/2**n)
+        print(k,lock['cal'][k],v,'wins/losses',len(wins),len(losses),'paired p',prob)
+    print('PASS')
+if __name__=='__main__':
+    if '--lock' in sys.argv:
+        assert not Path('test.csv').exists()
+        locked=forecast(True)
+        with open('lock.json','xb') as f:f.write((json.dumps(locked,sort_keys=True,indent=2)+'\n').encode())
+        print(locked['chosen'],locked['cal'][locked['chosen']])
+    else:evaluate('--engine' in sys.argv)

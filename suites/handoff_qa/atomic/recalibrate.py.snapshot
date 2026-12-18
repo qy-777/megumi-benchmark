@@ -1,0 +1,130 @@
+"""Offline recalibration. The legacy lock, predictions, and observations are immutable."""
+import csv
+import math
+import os
+import statistics as st
+import sys
+from pathlib import Path
+import reproduce as old
+
+ROOT = Path(__file__).resolve().parent
+BASE = ('pointer', 'partial', 'sufficient')
+
+
+def ok(x):
+    return int(x['result'] == 'correct')
+
+
+def tokens(x):
+    return x['tokens'] - x['out']
+
+
+def ranks(values):
+    return [sum((x < y) + .5 * (x == y) for x in values) for y in values]
+
+
+def fit(cal, probe):
+    # Both packets contain the two supporting records. Estimate attenuation per log
+    # context ratio, counting input tokens only. Extra distractors co-vary with length.
+    logs = [math.log(tokens(x['full']) / tokens(x['sufficient'])) for x in cal]
+    drop = st.mean(ok(x['sufficient']) - ok(x['full']) for x in cal)
+    rate = st.mean(ok(x['sufficient']) for x in cal)
+    beta = -math.log(max(.0001, 1-max(0, drop)/rate))/st.mean(logs) if rate else 0
+    # Mixture of evidence-only and sender predictions. Estimate on paired probes.
+    # Adjust for the extra text of the sender fields before fitting the mixture.
+    def blend(b):
+        pairs = []
+        for x in probe:
+            masked = ok(x['masked']) * min(1, (tokens(x['masked'])/tokens(x['schema']))**b)
+            pairs.append((ok(x['sender'])-masked, ok(x['schema'])-masked))
+        denom = sum(d*d for d,y in pairs)
+        return min(1, max(0, sum(d*y for d,y in pairs)/denom)) if denom else 0
+    return beta, blend(0), blend(beta)
+
+
+def forecast(cal, probe, routes, rot, anchor):
+    b, a0, a1 = fit(cal, probe)
+    beta = b if rot else 0
+    alpha = (a1 if rot else a0) if anchor else 0
+    rates = {k:st.mean(ok(x[k]) for x in cal) for k in BASE + ('top6',)}
+    # Convert only the extra returned text to input tokens using measured lengths.
+    scale = sum(tokens(x['full'])-tokens(x['sufficient']) for x in cal)/sum(
+        x['full']['chars']-x['sufficient']['chars'] for x in cal)
+    def decay(length, reference):
+        return math.exp(-beta*max(0,math.log(max(length,1)/max(reference,1))))
+    def branch(x, f, move, receiver):
+        initial = ok(x.get(f, x['sender']))
+        if move=='full':
+            return ok(x['full'])  # already measured at full length
+        if move=='stop':
+            if f=='schema' and anchor:
+                masked = ok(receiver['masked'])
+                return (1-alpha)*masked*decay(tokens(receiver['schema']),tokens(receiver['masked']))+alpha*initial
+            return initial
+        if move=='audit':
+            return rates['partial']
+        if f in ('summary','schema'):
+            p = rates['top6']
+            length = tokens(receiver[f+'_pull'])
+            ref = tokens(x['top6'])
+            if f=='schema':
+                p = (1-alpha)*p+alpha*initial
+            extra = receiver[f]['out']
+        else:
+            v=x[f]
+            ref=tokens(x[BASE[v['recall']]])
+            p=rates[BASE[v['recall']]]
+            length=tokens(x['sufficient'])+scale*(v['chars']-x['sufficient']['chars'])
+            extra=scale*v['anchor_chars']
+        # 'anchor' exposes the reviewer's own draft, not the sender's judgment.
+        # Its additional tokens are observable, its bias is NOT identified in calibration.
+        return p*decay(length+extra*(move=='anchor'),ref)
+    result=[]
+    for (f,_,_), choices in zip(old.rules,routes):
+        values=[]
+        for x in cal:
+            if f in ('summary','schema'):
+                # Integrate over simulated reviewer states. The policy only sees need.
+                matches=[v for v in probe if v['sender']['result']==x['sender']['result']] or probe
+                values.append(st.mean(branch(x,f,choices[v[f]['need']],v) for v in matches))
+            else:
+                values.append(branch(x,f,choices[x[f]['need']],None))
+        result.append(st.mean(values))
+    return result
+
+
+def run(engine):
+    cfg=old.check()
+    cal,probe=([x['atoms'] for x in old.load(k)] for k in ('cal','probe'))
+    routes=[[old.action(r,i,engine) for i in (0,1)] for r in old.rules]
+    keys=['/'.join(r) for r in old.rules]
+    preds={'legacy':[cfg['forecast'][k][0] for k in keys]}
+    for label,rot,anchor in [('routing',False,False),('length',True,False),
+                             ('sender_bias',False,True),('both',True,True)]:
+        preds[label]=forecast(cal,probe,routes,rot,anchor)
+    print('length exponent, sender weight alone, joint sender weight',*fit(cal,probe))
+    for sample,left,right in [(cal,'sufficient','full'),(probe,'masked','schema')]:
+        diff=[ok(x[right])-ok(x[left]) for x in sample]
+        print(left,'->',right,'lost/gained/unchanged',diff.count(-1),diff.count(1),diff.count(0))
+    print('masked vs sender correctness disagreements',
+          sum(ok(x['masked'])!=ok(x['sender']) for x in probe))
+    # Only now open historical holdout grades.
+    assert old.sha('test.json')==Path('test.sha256').read_text().strip()
+    rows=old.load('test')
+    assert len(rows)==60 and len(keys)==89
+    assert not {x['id'] for x in rows} & {x['id'] for k in ('cal','probe') for x in old.load(k)}
+    observed=[st.mean(old.actual(x['atoms'],k)[0] for x in rows) for k in keys]
+    print('model Spearman MAE')
+    for label,p in preds.items():
+        assert all(0<=v<=1 for v in p)
+        print(label,round(st.correlation(ranks(p),ranks(observed)),6),
+              round(st.mean(abs(a-b) for a,b in zip(p,observed)),6))
+    with open('recalibrated.csv','w',newline='') as f:
+        w=csv.writer(f,lineterminator='\n')
+        w.writerow(['protocol',*preds,'actual'])
+        w.writerows(zip(keys,*preds.values(),observed))
+
+
+if __name__=='__main__':
+    os.chdir(ROOT)
+    run('--engine' in sys.argv)

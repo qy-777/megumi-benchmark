@@ -1,0 +1,526 @@
+{
+  "baseline": "summary/base/base",
+  "cal": "e366e9bde4fc40150edcbfaabc521c3c9042cb19f42aad6eb76762e1014bdd3a",
+  "calibration": {
+    "brief/base/base": {
+      "calls": 40,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 24627
+    },
+    "brief/base/generic": {
+      "calls": 42,
+      "correct": 16,
+      "error": 4,
+      "lookup": 1,
+      "missing": 0,
+      "tokens": 26085
+    },
+    "brief/base/rethink": {
+      "calls": 41,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 25014
+    },
+    "brief/base/target": {
+      "calls": 42,
+      "correct": 16,
+      "error": 4,
+      "lookup": 1,
+      "missing": 0,
+      "tokens": 26167
+    },
+    "brief/generic/base": {
+      "calls": 78,
+      "correct": 16,
+      "error": 4,
+      "lookup": 19,
+      "missing": 0,
+      "tokens": 54209
+    },
+    "brief/generic/generic": {
+      "calls": 80,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 55667
+    },
+    "brief/generic/rethink": {
+      "calls": 79,
+      "correct": 16,
+      "error": 4,
+      "lookup": 19,
+      "missing": 0,
+      "tokens": 54596
+    },
+    "brief/generic/target": {
+      "calls": 80,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 55749
+    },
+    "brief/rethink/base": {
+      "calls": 59,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 31073
+    },
+    "brief/rethink/generic": {
+      "calls": 61,
+      "correct": 16,
+      "error": 4,
+      "lookup": 1,
+      "missing": 0,
+      "tokens": 32531
+    },
+    "brief/rethink/rethink": {
+      "calls": 60,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 31460
+    },
+    "brief/rethink/target": {
+      "calls": 61,
+      "correct": 16,
+      "error": 4,
+      "lookup": 1,
+      "missing": 0,
+      "tokens": 32613
+    },
+    "brief/target/base": {
+      "calls": 78,
+      "correct": 15,
+      "error": 5,
+      "lookup": 19,
+      "missing": 0,
+      "tokens": 55133
+    },
+    "brief/target/generic": {
+      "calls": 80,
+      "correct": 15,
+      "error": 5,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 56591
+    },
+    "brief/target/rethink": {
+      "calls": 79,
+      "correct": 15,
+      "error": 5,
+      "lookup": 19,
+      "missing": 0,
+      "tokens": 55520
+    },
+    "brief/target/target": {
+      "calls": 80,
+      "correct": 15,
+      "error": 5,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 56673
+    },
+    "cells/base/base": {
+      "calls": 40,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 26638
+    },
+    "cells/base/generic": {
+      "calls": 40,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 26638
+    },
+    "cells/base/rethink": {
+      "calls": 40,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 26638
+    },
+    "cells/base/target": {
+      "calls": 40,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 26638
+    },
+    "cells/generic/base": {
+      "calls": 80,
+      "correct": 15,
+      "error": 5,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 59201
+    },
+    "cells/generic/generic": {
+      "calls": 80,
+      "correct": 15,
+      "error": 5,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 59201
+    },
+    "cells/generic/rethink": {
+      "calls": 80,
+      "correct": 15,
+      "error": 5,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 59201
+    },
+    "cells/generic/target": {
+      "calls": 80,
+      "correct": 15,
+      "error": 5,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 59201
+    },
+    "cells/rethink/base": {
+      "calls": 60,
+      "correct": 15,
+      "error": 5,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 34376
+    },
+    "cells/rethink/generic": {
+      "calls": 60,
+      "correct": 15,
+      "error": 5,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 34376
+    },
+    "cells/rethink/rethink": {
+      "calls": 60,
+      "correct": 15,
+      "error": 5,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 34376
+    },
+    "cells/rethink/target": {
+      "calls": 60,
+      "correct": 15,
+      "error": 5,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 34376
+    },
+    "cells/target/base": {
+      "calls": 80,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 60487
+    },
+    "cells/target/generic": {
+      "calls": 80,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 60487
+    },
+    "cells/target/rethink": {
+      "calls": 80,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 60487
+    },
+    "cells/target/target": {
+      "calls": 80,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 60487
+    },
+    "raw/base/base": {
+      "calls": 20,
+      "correct": 14,
+      "error": 6,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 20776
+    },
+    "raw/base/generic": {
+      "calls": 20,
+      "correct": 14,
+      "error": 6,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 20776
+    },
+    "raw/base/rethink": {
+      "calls": 20,
+      "correct": 14,
+      "error": 6,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 20776
+    },
+    "raw/base/target": {
+      "calls": 20,
+      "correct": 14,
+      "error": 6,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 20776
+    },
+    "raw/generic/base": {
+      "calls": 60,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 80674
+    },
+    "raw/generic/generic": {
+      "calls": 60,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 80674
+    },
+    "raw/generic/rethink": {
+      "calls": 60,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 80674
+    },
+    "raw/generic/target": {
+      "calls": 60,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 80674
+    },
+    "raw/rethink/base": {
+      "calls": 40,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 42486
+    },
+    "raw/rethink/generic": {
+      "calls": 40,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 42486
+    },
+    "raw/rethink/rethink": {
+      "calls": 40,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 42486
+    },
+    "raw/rethink/target": {
+      "calls": 40,
+      "correct": 16,
+      "error": 4,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 42486
+    },
+    "raw/target/base": {
+      "calls": 60,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 81853
+    },
+    "raw/target/generic": {
+      "calls": 60,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 81853
+    },
+    "raw/target/rethink": {
+      "calls": 60,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 81853
+    },
+    "raw/target/target": {
+      "calls": 60,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 81853
+    },
+    "summary/base/base": {
+      "calls": 40,
+      "correct": 15,
+      "error": 5,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 27382
+    },
+    "summary/base/generic": {
+      "calls": 44,
+      "correct": 16,
+      "error": 4,
+      "lookup": 2,
+      "missing": 0,
+      "tokens": 31055
+    },
+    "summary/base/rethink": {
+      "calls": 42,
+      "correct": 14,
+      "error": 5,
+      "lookup": 0,
+      "missing": 1,
+      "tokens": 28228
+    },
+    "summary/base/target": {
+      "calls": 44,
+      "correct": 15,
+      "error": 4,
+      "lookup": 2,
+      "missing": 1,
+      "tokens": 31002
+    },
+    "summary/generic/base": {
+      "calls": 76,
+      "correct": 15,
+      "error": 5,
+      "lookup": 18,
+      "missing": 0,
+      "tokens": 57399
+    },
+    "summary/generic/generic": {
+      "calls": 80,
+      "correct": 16,
+      "error": 4,
+      "lookup": 20,
+      "missing": 0,
+      "tokens": 61072
+    },
+    "summary/generic/rethink": {
+      "calls": 78,
+      "correct": 14,
+      "error": 5,
+      "lookup": 18,
+      "missing": 1,
+      "tokens": 58245
+    },
+    "summary/generic/target": {
+      "calls": 80,
+      "correct": 15,
+      "error": 4,
+      "lookup": 20,
+      "missing": 1,
+      "tokens": 61019
+    },
+    "summary/rethink/base": {
+      "calls": 58,
+      "correct": 15,
+      "error": 5,
+      "lookup": 0,
+      "missing": 0,
+      "tokens": 34537
+    },
+    "summary/rethink/generic": {
+      "calls": 62,
+      "correct": 16,
+      "error": 4,
+      "lookup": 2,
+      "missing": 0,
+      "tokens": 38210
+    },
+    "summary/rethink/rethink": {
+      "calls": 60,
+      "correct": 14,
+      "error": 5,
+      "lookup": 0,
+      "missing": 1,
+      "tokens": 35383
+    },
+    "summary/rethink/target": {
+      "calls": 62,
+      "correct": 15,
+      "error": 4,
+      "lookup": 2,
+      "missing": 1,
+      "tokens": 38157
+    },
+    "summary/target/base": {
+      "calls": 76,
+      "correct": 15,
+      "error": 4,
+      "lookup": 18,
+      "missing": 1,
+      "tokens": 58165
+    },
+    "summary/target/generic": {
+      "calls": 80,
+      "correct": 16,
+      "error": 3,
+      "lookup": 20,
+      "missing": 1,
+      "tokens": 61838
+    },
+    "summary/target/rethink": {
+      "calls": 78,
+      "correct": 14,
+      "error": 4,
+      "lookup": 18,
+      "missing": 2,
+      "tokens": 59011
+    },
+    "summary/target/target": {
+      "calls": 80,
+      "correct": 15,
+      "error": 3,
+      "lookup": 20,
+      "missing": 2,
+      "tokens": 61785
+    }
+  },
+  "collector": "c3d9cebbd075b84345a0f1da766e9265d7b0c8dccefd7692e86162925fe2474e",
+  "model": "d10d385ebe0c52a3e3162e9f15e7257723dca0f4d3bbc549dc9d324674257694",
+  "primary": "1.5",
+  "selection": {
+    "1": "brief/base/base",
+    "1.5": "brief/base/base",
+    "3": "summary/target/generic"
+  }
+}

@@ -1,0 +1,2342 @@
+[
+ {
+  "atoms": {
+   "full": {
+    "chars": 11977,
+    "hash": "fc1cd6d56c300907244016e6cc7c6a4c9f438495e563519a75cb742ec5ca0d5e",
+    "need": 0,
+    "out": 57,
+    "result": "correct",
+    "tokens": 2914
+   },
+   "partial": {
+    "hash": "50035ad19dd1d3df8a041ea02600a69c8fcdcfbdc6af9a5545b046a5b7b81277",
+    "need": 0,
+    "out": 69,
+    "result": "correct",
+    "tokens": 474
+   },
+   "pointer": {
+    "anchor_chars": 179,
+    "chars": 2851,
+    "hash": "7911ada15f7a210794b52ccc186b47305be08d3b0befbb341d4ced8470db2fba",
+    "need": 0,
+    "out": 49,
+    "recall": 1,
+    "result": "correct",
+    "tokens": 371
+   },
+   "sender": {
+    "hash": "d8141b3b29c6e8fcb2a847bd9604bb17b01402c807639c0a978800881fe33a6a",
+    "need": 1,
+    "out": 591,
+    "result": "correct",
+    "tokens": 3485
+   },
+   "sufficient": {
+    "chars": 2252,
+    "hash": "c46cf43968c0b7605de3d3a6577a33d2fbf493ef8f89b4a3f265ee83c2854aad",
+    "need": 0,
+    "out": 57,
+    "result": "correct",
+    "tokens": 691
+   },
+   "top3": {
+    "anchor_chars": 273,
+    "chars": 5194,
+    "hash": "9e262cbec69baaed520ef9d440bf1536fc2ec72040217e1f284c0bcaa1446a1e",
+    "need": 1,
+    "out": 72,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 791
+   },
+   "top6": {
+    "anchor_chars": 298,
+    "chars": 7089,
+    "hash": "2e3003776fb5f658cc485a59a90546f20bdcbc4888ea40a68bcd5c8602f1ff85",
+    "need": 1,
+    "out": 69,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1297
+   }
+  },
+  "id": "2hop__35173_17335"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 13221,
+    "hash": "0e362d39500dbaa300521aef3a5e0e4055c8b1dc1c6570346e677416e6e92031",
+    "need": 0,
+    "out": 65,
+    "result": "correct",
+    "tokens": 3301
+   },
+   "partial": {
+    "hash": "6d5f03f3003b5abbc8e5f20793e5842f84a67f6b1aeef6d0e08f9303d4b1dcb9",
+    "need": 0,
+    "out": 59,
+    "result": "correct",
+    "tokens": 375
+   },
+   "pointer": {
+    "anchor_chars": 362,
+    "chars": 2709,
+    "hash": "8e0af9802920620548c7668b203297335d2e7382d09914552cd9e76d1235385f",
+    "need": 1,
+    "out": 88,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 450
+   },
+   "sender": {
+    "hash": "b3ba968e34bd60c13ae06e4d18b86b34e031b635161b599b82c80065f9480c34",
+    "need": 1,
+    "out": 421,
+    "result": "correct",
+    "tokens": 3694
+   },
+   "sufficient": {
+    "chars": 1148,
+    "hash": "884d62678427192214cec7be9975678f005b59a9e9239af60fa91b707d3301e4",
+    "need": 0,
+    "out": 65,
+    "result": "correct",
+    "tokens": 504
+   },
+   "top3": {
+    "anchor_chars": 255,
+    "chars": 5583,
+    "hash": "7c368d68fa09eabf5f903ebfe9d08f7a6e63b8251aeb0445b3a770b65e0d25ee",
+    "need": 0,
+    "out": 66,
+    "recall": 1,
+    "result": "correct",
+    "tokens": 978
+   },
+   "top6": {
+    "anchor_chars": 252,
+    "chars": 7776,
+    "hash": "440948b45ed140c55397c38915a81d7a3f7a965371224bd034f3260641e7a0e0",
+    "need": 0,
+    "out": 61,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 1406
+   }
+  },
+  "id": "2hop__49409_67668"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 12625,
+    "hash": "1b9c7abc9f04436f9017fcdf542f1efb42b17da5f4786207cb84b1d07d812966",
+    "need": 0,
+    "out": 69,
+    "result": "correct",
+    "tokens": 3023
+   },
+   "partial": {
+    "hash": "929ee532f3337b325231fcdd5e2d2e3f858f7cef919eaf9b2d9928998151e535",
+    "need": 1,
+    "out": 65,
+    "result": "hold",
+    "tokens": 296
+   },
+   "pointer": {
+    "anchor_chars": 310,
+    "chars": 2832,
+    "hash": "45dcc7604fe2d2929fff7aed763b75fdda60abef3f1a8285a1de0f73822f7dc9",
+    "need": 0,
+    "out": 66,
+    "recall": 2,
+    "result": "error",
+    "tokens": 428
+   },
+   "sender": {
+    "hash": "4400f28736e9ab5bad31944411d25f08bab543f5b13445c7690ea2d2f87319a6",
+    "need": 1,
+    "out": 522,
+    "result": "error",
+    "tokens": 3513
+   },
+   "sufficient": {
+    "chars": 807,
+    "hash": "767e93b87861b3079464c50cb9a83636d5ec1dcb95733f7e36660f6ee1a23708",
+    "need": 0,
+    "out": 75,
+    "result": "correct",
+    "tokens": 409
+   },
+   "top3": {
+    "anchor_chars": 471,
+    "chars": 5297,
+    "hash": "2ccd5b8075620c2b306114b94792d7e0f87765ca72a3dd72086f040ffea8f8a4",
+    "need": 1,
+    "out": 112,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 994
+   },
+   "top6": {
+    "anchor_chars": 286,
+    "chars": 7986,
+    "hash": "4fdc4b494b063ca5be01b8af4188dafef4b3b8f9bd7bd69e6d0c4b75c5fe6c4b",
+    "need": 0,
+    "out": 66,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 1533
+   }
+  },
+  "id": "2hop__289517_139339"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 8350,
+    "hash": "0251f52caa7e04b3b3942204c246c3c2411479f57641f83ca3dea33c2b5a2218",
+    "need": 0,
+    "out": 56,
+    "result": "correct",
+    "tokens": 2274
+   },
+   "partial": {
+    "hash": "211afd975f13a5035bd29e42a84a6238d43a9f104e3dbe5b1c1e026ed64569b0",
+    "need": 1,
+    "out": 53,
+    "result": "hold",
+    "tokens": 259
+   },
+   "pointer": {
+    "anchor_chars": 247,
+    "chars": 1622,
+    "hash": "16e842048da6a25153902926842f40cbe3acf3aad4d5b21edbf4490306f49106",
+    "need": 1,
+    "out": 72,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 411
+   },
+   "sender": {
+    "hash": "49627f5c716650214897bd54569523e12144a6144616ec062e502ded685344f4",
+    "need": 1,
+    "out": 502,
+    "result": "correct",
+    "tokens": 2757
+   },
+   "sufficient": {
+    "chars": 682,
+    "hash": "af0fa6ee72ffb76fdca7f2b280c8d68148be6ebdf6124050e551e8e44ed943df",
+    "need": 0,
+    "out": 56,
+    "result": "correct",
+    "tokens": 383
+   },
+   "top3": {
+    "anchor_chars": 309,
+    "chars": 2637,
+    "hash": "4b5d749baff52d3f2a1e676f30bab49d263cc9576acf6fefa79a8be4d8952f0b",
+    "need": 1,
+    "out": 80,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 685
+   },
+   "top6": {
+    "anchor_chars": 233,
+    "chars": 3902,
+    "hash": "b6b13df4f52c33aaec01daef601a934527d05d790d4836a835e8671299385d56",
+    "need": 1,
+    "out": 60,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 916
+   }
+  },
+  "id": "2hop__685930_110949"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 10044,
+    "hash": "c9c77ee5cd5fbcdc4630c5a0088652d4ab1240d645e43a9d7dfe884950cc911e",
+    "need": 1,
+    "out": 64,
+    "result": "hold",
+    "tokens": 2505
+   },
+   "partial": {
+    "hash": "ea2d72752d1377a732c180ff1694db9f760be71055e2ccb7be40fcb1efb2d9eb",
+    "need": 1,
+    "out": 102,
+    "result": "hold",
+    "tokens": 536
+   },
+   "pointer": {
+    "anchor_chars": 343,
+    "chars": 3214,
+    "hash": "3002b5214650712e3b33d0d3b51e074cca729101c3b2dc8dc63745c04706de03",
+    "need": 1,
+    "out": 71,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 422
+   },
+   "sender": {
+    "hash": "8d44d261b458f1a8f38e2c79b767460f45eeb6ac354c658736b0548b44f45a3c",
+    "need": 1,
+    "out": 381,
+    "result": "error",
+    "tokens": 2859
+   },
+   "sufficient": {
+    "chars": 2129,
+    "hash": "ebb3cd157ecbf60d7bb7ee7bc19db2a838c287f8f24a9f0dfe2c752566a30bf2",
+    "need": 1,
+    "out": 84,
+    "result": "hold",
+    "tokens": 700
+   },
+   "top3": {
+    "anchor_chars": 393,
+    "chars": 4334,
+    "hash": "e7195dc083dd061fc7d36be0dec120d8f6a3a2a85da1ce38938fe41bc23bffa1",
+    "need": 1,
+    "out": 89,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 1015
+   },
+   "top6": {
+    "anchor_chars": 268,
+    "chars": 6014,
+    "hash": "457d66fc1f23d8592807dab92f95c6898329e8f1e3d727795b07f9c164bf767d",
+    "need": 1,
+    "out": 59,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1270
+   }
+  },
+  "id": "2hop__283_574195"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 13137,
+    "hash": "50de919a393146f07d4754a46d8776e8b4da82a7d9a25f933a21c4dce1dba57d",
+    "need": 0,
+    "out": 70,
+    "result": "correct",
+    "tokens": 3388
+   },
+   "partial": {
+    "hash": "72b5c5f6262b6e1cf5478cee46b271518b64b52c9be0a7247775c83f36e62e99",
+    "need": 0,
+    "out": 54,
+    "result": "correct",
+    "tokens": 315
+   },
+   "pointer": {
+    "anchor_chars": 191,
+    "chars": 2901,
+    "hash": "65ebe913d3e5c87bcf95ce24635ddb8c5bd3b17b4d6b3a13e31c2176ced3288a",
+    "need": 0,
+    "out": 59,
+    "recall": 1,
+    "result": "error",
+    "tokens": 402
+   },
+   "sender": {
+    "hash": "5d671af34e2c9743cf17f9ab920bc5aebe2b0a2a82a67f55e2292d694d97aa3c",
+    "need": 1,
+    "out": 483,
+    "result": "error",
+    "tokens": 3838
+   },
+   "sufficient": {
+    "chars": 1187,
+    "hash": "c54a18edda917561a63877d211346835ca89511afe5d8969e2c2fc9a91898a4b",
+    "need": 0,
+    "out": 74,
+    "result": "correct",
+    "tokens": 514
+   },
+   "top3": {
+    "anchor_chars": 329,
+    "chars": 4478,
+    "hash": "3cefc289de3805d60bcd3b00408f6be03bdaa721335771aaa850eee40a624380",
+    "need": 1,
+    "out": 82,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 896
+   },
+   "top6": {
+    "anchor_chars": 322,
+    "chars": 7722,
+    "hash": "35df7cd0890151e3958f276f103e23ec5f11608007b3d5749f916690a546e91d",
+    "need": 1,
+    "out": 80,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1648
+   }
+  },
+  "id": "2hop__13592_49388"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 7246,
+    "hash": "563ba7bbf8ec9f17e38a614e6d650752d5778ba0d4d9574e6c723c45888e6178",
+    "need": 0,
+    "out": 110,
+    "result": "error",
+    "tokens": 1995
+   },
+   "partial": {
+    "hash": "22017bbee39a400cd5af8e37f7c746ab7ae1d1d0dec25231c1b0bb6ab6d03286",
+    "need": 1,
+    "out": 95,
+    "result": "hold",
+    "tokens": 305
+   },
+   "pointer": {
+    "anchor_chars": 352,
+    "chars": 1640,
+    "hash": "3df0ef7b7374135a2525b55ee9788b5c407e56a4ab5da75378e65688ca0eacd7",
+    "need": 1,
+    "out": 112,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 468
+   },
+   "sender": {
+    "hash": "9dd567b1ca841bbd6a4f1cbfc3f0afba29f05fe7cf800be927e8d219da763b5a",
+    "need": 1,
+    "out": 735,
+    "result": "error",
+    "tokens": 2657
+   },
+   "sufficient": {
+    "chars": 528,
+    "hash": "f1da95bed6b1f89adf61485502cbc1c4102df5e601bb175c083e60176ab0ab04",
+    "need": 0,
+    "out": 112,
+    "result": "error",
+    "tokens": 400
+   },
+   "top3": {
+    "anchor_chars": 320,
+    "chars": 3255,
+    "hash": "9c9d548bb89c2886e037f6f79ef1953419d391874a48ebe8573e73183b7987aa",
+    "need": 1,
+    "out": 89,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 750
+   },
+   "top6": {
+    "anchor_chars": 317,
+    "chars": 4271,
+    "hash": "d48d706cb133125417cb407bbc13be53579f1566218bacf30b462acbd395937c",
+    "need": 1,
+    "out": 87,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1139
+   }
+  },
+  "id": "2hop__121145_561444"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 10697,
+    "hash": "4dd91f1eb497f77c5811119bf715a286fd65bcab7bfed982af700656309ad086",
+    "need": 1,
+    "out": 121,
+    "result": "correct",
+    "tokens": 2687
+   },
+   "partial": {
+    "hash": "7637397dbcb22ea32b592e8f0f7ec2be5d71022fc1f40291b45b221eb995ed8b",
+    "need": 1,
+    "out": 51,
+    "result": "hold",
+    "tokens": 387
+   },
+   "pointer": {
+    "anchor_chars": 315,
+    "chars": 2573,
+    "hash": "da09be3f06f6d4e644760f49912f88a14d746b1400cd26ee7a8925c48a2620a3",
+    "need": 1,
+    "out": 80,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 430
+   },
+   "sender": {
+    "hash": "f34673306a83e43f35b452a8a710dc00cff433fbf87e4aa320467e12c6010f90",
+    "need": 1,
+    "out": 559,
+    "result": "error",
+    "tokens": 3162
+   },
+   "sufficient": {
+    "chars": 1324,
+    "hash": "e5ca46b8011e3a3b61ec041b42eef7d656b4f806dc0f1474750dd1b24918804e",
+    "need": 0,
+    "out": 79,
+    "result": "correct",
+    "tokens": 525
+   },
+   "top3": {
+    "anchor_chars": 347,
+    "chars": 3654,
+    "hash": "26a19b4d05711a477576202dd83cecbe4225384dc78f50fc8711e85fbafa9e2c",
+    "need": 1,
+    "out": 83,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 738
+   },
+   "top6": {
+    "anchor_chars": 361,
+    "chars": 6377,
+    "hash": "fcbe15826e0c257797fb9ec38476a9cb8f64d20502eb2c733d7ec9dd825f17be",
+    "need": 1,
+    "out": 85,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1148
+   }
+  },
+  "id": "2hop__25396_212301"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 9772,
+    "hash": "e8ee998833ca982691ce26fd00da5595b5e475ba13ddc4315c82fe4bdcf0f473",
+    "need": 0,
+    "out": 66,
+    "result": "correct",
+    "tokens": 2326
+   },
+   "partial": {
+    "hash": "cc09ac435f11ad2155de075ef9c47c58190b52be5bd774a58e082db38c7645ba",
+    "need": 1,
+    "out": 78,
+    "result": "hold",
+    "tokens": 310
+   },
+   "pointer": {
+    "anchor_chars": 386,
+    "chars": 1427,
+    "hash": "e7a463797f84b99fd5a05886f3be97dc1c8f438570fe4a0622562d912fd7f7ae",
+    "need": 1,
+    "out": 92,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 437
+   },
+   "sender": {
+    "hash": "9e2e321fca833c87ac40db81ecea36d26bd9924258789f63c57266fecd8c9983",
+    "need": 1,
+    "out": 457,
+    "result": "error",
+    "tokens": 2754
+   },
+   "sufficient": {
+    "chars": 508,
+    "hash": "fb9519ab0d0ae22db621605b6d548cf8e8f489123f078eaffeb75888b8e162ab",
+    "need": 0,
+    "out": 56,
+    "result": "correct",
+    "tokens": 327
+   },
+   "top3": {
+    "anchor_chars": 210,
+    "chars": 2227,
+    "hash": "e71dcd30db74b35cf39b16c8b48f7db50615368d7511bcb6d1976bbf4041d2f7",
+    "need": 0,
+    "out": 56,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 658
+   },
+   "top6": {
+    "anchor_chars": 210,
+    "chars": 5430,
+    "hash": "41094b2d9e72e6f649df4cb6056f4555cd201c43e5a87e3a1661991971784460",
+    "need": 0,
+    "out": 56,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 893
+   }
+  },
+  "id": "2hop__671664_646310"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 10962,
+    "hash": "884211303e95a8c36895459bd08860a53ad96c6468651016d2ae26aef7d8058a",
+    "need": 1,
+    "out": 134,
+    "result": "hold",
+    "tokens": 3032
+   },
+   "partial": {
+    "hash": "76c4ee79c48b48bea10eb538ded9a6e4f19d56fbee65ba5e4945ec4fb7bb0093",
+    "need": 1,
+    "out": 73,
+    "result": "hold",
+    "tokens": 360
+   },
+   "pointer": {
+    "anchor_chars": 658,
+    "chars": 1692,
+    "hash": "14ad46b3ce4adf3e824944fa4adf68f064217e8132ef1b80c8cd87ab1529cd74",
+    "need": 1,
+    "out": 153,
+    "recall": 0,
+    "result": "hold",
+    "tokens": 527
+   },
+   "sender": {
+    "hash": "600473b5d36d96f7092a60dd0861231f7bcac42cfcee52bfdb9b3182fbe8e01e",
+    "need": 1,
+    "out": 601,
+    "result": "error",
+    "tokens": 3536
+   },
+   "sufficient": {
+    "chars": 1538,
+    "hash": "4579ea3e7f65916fc19fb5ecff3c122cb7ae66bc33d51f116fce0384cc6e4647",
+    "need": 1,
+    "out": 136,
+    "result": "hold",
+    "tokens": 641
+   },
+   "top3": {
+    "anchor_chars": 553,
+    "chars": 5688,
+    "hash": "fd3102c0fde33f57969761392fcfcc620298e37e606a456fbe2d211acc44db22",
+    "need": 1,
+    "out": 121,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 957
+   },
+   "top6": {
+    "anchor_chars": 600,
+    "chars": 7308,
+    "hash": "92b7c1b5e2e55f0f0b10525107734f0c5e07f5c2669d7142b57ec9578770dc9d",
+    "need": 1,
+    "out": 128,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1222
+   }
+  },
+  "id": "2hop__32441_178460"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 10807,
+    "hash": "ffdeb9bb9996cf2831c814a5ef2559ac924b7e3dcdcd7714979cba5808fc34e4",
+    "need": 0,
+    "out": 54,
+    "result": "correct",
+    "tokens": 2542
+   },
+   "partial": {
+    "hash": "f80c7411ffe0880eb713039415a2831e2fe0f64640cb5961f3f2c11ed0e2ef89",
+    "need": 0,
+    "out": 49,
+    "result": "correct",
+    "tokens": 271
+   },
+   "pointer": {
+    "anchor_chars": 193,
+    "chars": 1957,
+    "hash": "0a0cd04d7bbed2528a48a009263fcb9d52c5c783ba7539022d7b794b88ab641b",
+    "need": 0,
+    "out": 42,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 390
+   },
+   "sender": {
+    "hash": "d5e57dda9a217002612c181db122afdc59815af9703b1f98596e0e59d9be3c55",
+    "need": 1,
+    "out": 706,
+    "result": "correct",
+    "tokens": 3231
+   },
+   "sufficient": {
+    "chars": 912,
+    "hash": "c8f7c77c3b3dc2cbad5d1add7ecaa838853b4be438d17edcb4354db6e2f9eee4",
+    "need": 0,
+    "out": 54,
+    "result": "correct",
+    "tokens": 398
+   },
+   "top3": {
+    "anchor_chars": 340,
+    "chars": 3415,
+    "hash": "c14b99a5236ed02d546ae3ab626726f10c46b122f06293e95c1bdf527f75d227",
+    "need": 1,
+    "out": 72,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 726
+   },
+   "top6": {
+    "anchor_chars": 388,
+    "chars": 5731,
+    "hash": "17897ce0fade5e7e28e4af4b6035f7734f9355cac62a5bb06542bdb2e4d0fc73",
+    "need": 1,
+    "out": 80,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 1059
+   }
+  },
+  "id": "2hop__123145_66723"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 12526,
+    "hash": "0cbcc2ebbc956f4bf609c8be9fce6aaf58c06c7ddf18c78782fd57eb4b442966",
+    "need": 1,
+    "out": 103,
+    "result": "hold",
+    "tokens": 3177
+   },
+   "partial": {
+    "hash": "cc16f518faa47a43b3d83906317e6f83651444d71c17321687dc714c32d08c86",
+    "need": 1,
+    "out": 73,
+    "result": "hold",
+    "tokens": 419
+   },
+   "pointer": {
+    "anchor_chars": 518,
+    "chars": 2904,
+    "hash": "f326f4e065087b9d09fa7a1f946f07e333549fd12d4c259d59739464f9c99e83",
+    "need": 1,
+    "out": 121,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 450
+   },
+   "sender": {
+    "hash": "9d37444a5d7be615dfa65f31b2a8f97847bdc71956afb090e561d9795aab27f6",
+    "need": 1,
+    "out": 850,
+    "result": "hold",
+    "tokens": 3961
+   },
+   "sufficient": {
+    "chars": 1887,
+    "hash": "34f5ad56ba573b162dab60a2bb39dff000e558f021da095b4aa3b4a3b359596f",
+    "need": 1,
+    "out": 105,
+    "result": "hold",
+    "tokens": 682
+   },
+   "top3": {
+    "anchor_chars": 487,
+    "chars": 5352,
+    "hash": "42df17a66784397292bd49d9c69ac29f2e2bfe55b7d7c51f031aef5c8c55d221",
+    "need": 1,
+    "out": 114,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 879
+   },
+   "top6": {
+    "anchor_chars": 451,
+    "chars": 6947,
+    "hash": "34d16725ffe4e15d2bb3efa6323711490a780d7eb4d2d5cad45f5e01adbf58da",
+    "need": 1,
+    "out": 107,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1364
+   }
+  },
+  "id": "2hop__58168_38663"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 11527,
+    "hash": "5be5fdebed057452da64c1dabaf9428608b7dbc6c31e921490f8758706bfd852",
+    "need": 0,
+    "out": 107,
+    "result": "error",
+    "tokens": 2916
+   },
+   "partial": {
+    "hash": "8cc2c4adf4d33b56cc489bb72086a111e398e21514690e66067295aeb16f918c",
+    "need": 1,
+    "out": 88,
+    "result": "hold",
+    "tokens": 386
+   },
+   "pointer": {
+    "anchor_chars": 236,
+    "chars": 3140,
+    "hash": "3e7296604946f026fb5d92e407186dee13f59690cf82afeda43eb4d6a816e3f1",
+    "need": 0,
+    "out": 66,
+    "recall": 0,
+    "result": "error",
+    "tokens": 430
+   },
+   "sender": {
+    "hash": "1564f027ab2f676e1b523b83e6318dcb9f886b72ff3711bfc6a0de3cd5701930",
+    "need": 1,
+    "out": 850,
+    "result": "hold",
+    "tokens": 3696
+   },
+   "sufficient": {
+    "chars": 1438,
+    "hash": "33f7aeaef5cd9dd14a7e63c753e33b3e1e1c09ac730145c22058a9ca11393e61",
+    "need": 0,
+    "out": 134,
+    "result": "correct",
+    "tokens": 662
+   },
+   "top3": {
+    "anchor_chars": 266,
+    "chars": 4871,
+    "hash": "96f8c9dd62d1574377d46103b7beed8b33c1f9fa8cf28abbbcd53fa306b7f4e7",
+    "need": 0,
+    "out": 73,
+    "recall": 1,
+    "result": "correct",
+    "tokens": 880
+   },
+   "top6": {
+    "anchor_chars": 349,
+    "chars": 6389,
+    "hash": "50438d8f555995c9fb89263c17682eb2ff1adefcd7b11e28e4036c5bcf351b57",
+    "need": 1,
+    "out": 83,
+    "recall": 0,
+    "result": "hold",
+    "tokens": 1397
+   }
+  },
+  "id": "2hop__158010_58067"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 7166,
+    "hash": "1ca56c244e5bc78c592a1a343db490e50f362f7767ed8840a8257a091f1227db",
+    "need": 0,
+    "out": 78,
+    "result": "error",
+    "tokens": 2021
+   },
+   "partial": {
+    "hash": "4829532025f43a6f573ba38d17a809f2b3ad93c3817f8eba90513633233c3301",
+    "need": 1,
+    "out": 52,
+    "result": "hold",
+    "tokens": 267
+   },
+   "pointer": {
+    "anchor_chars": 228,
+    "chars": 1586,
+    "hash": "18d309355e5d9f8f1827b09afaa5ed9e9ce6fa2d7dadf40f23b7e9fa5de31ba6",
+    "need": 0,
+    "out": 64,
+    "recall": 1,
+    "result": "error",
+    "tokens": 397
+   },
+   "sender": {
+    "hash": "33430aed8ebe7416ad29ba08394eabe7175340941f44dd4e4db2d9adb8faea51",
+    "need": 1,
+    "out": 531,
+    "result": "error",
+    "tokens": 2511
+   },
+   "sufficient": {
+    "chars": 1113,
+    "hash": "47cda56ec607b3b5d55507c72c28072b6dd19969c0d1c5e1b9fc9914265c8001",
+    "need": 0,
+    "out": 82,
+    "result": "error",
+    "tokens": 520
+   },
+   "top3": {
+    "anchor_chars": 329,
+    "chars": 2983,
+    "hash": "84471e7b91cbbadd5cd3c2784239cb26537e14d82a9212685e0d254109208827",
+    "need": 1,
+    "out": 77,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 675
+   },
+   "top6": {
+    "anchor_chars": 306,
+    "chars": 3961,
+    "hash": "7ef84df98d02ad2f323df3a595b2a0c3e464e9e6bf2349c3f02d54319009bd81",
+    "need": 1,
+    "out": 71,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 913
+   }
+  },
+  "id": "2hop__156700_73244"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 7848,
+    "hash": "3a677b9fc985aabd1410fd453c845ece68e732d30241db73ed17e4aadca0e1da",
+    "need": 0,
+    "out": 73,
+    "result": "error",
+    "tokens": 2082
+   },
+   "partial": {
+    "hash": "eefa95194a1cb6010c448481f0ab40aedafe6e5750e2e37a28f669de4b7e33e5",
+    "need": 1,
+    "out": 94,
+    "result": "hold",
+    "tokens": 406
+   },
+   "pointer": {
+    "anchor_chars": 323,
+    "chars": 1735,
+    "hash": "668d02e14298cc2849939c1d5da765b44edde46637c906e311c80a85a88d984e",
+    "need": 1,
+    "out": 68,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 400
+   },
+   "sender": {
+    "hash": "719f00c0eb7772226cd1535b60202edc2b8a030ad0b841ea6350566ddd2b6d35",
+    "need": 1,
+    "out": 624,
+    "result": "error",
+    "tokens": 2670
+   },
+   "sufficient": {
+    "chars": 1618,
+    "hash": "e2a7fe583393e4732641a921a08cfe70a8a388550d39dc4c3ae71429d75bc3c5",
+    "need": 0,
+    "out": 75,
+    "result": "error",
+    "tokens": 584
+   },
+   "top3": {
+    "anchor_chars": 333,
+    "chars": 3684,
+    "hash": "ef8f4cf11fac2870d528c29e162cbf34a3d650926a06ebd948763bdfc228dd62",
+    "need": 1,
+    "out": 76,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 730
+   },
+   "top6": {
+    "anchor_chars": 265,
+    "chars": 4539,
+    "hash": "13c697c5ab53c9a114aef8471b71d7e7d00f078204b8829b55731766a867d0cf",
+    "need": 1,
+    "out": 62,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1068
+   }
+  },
+  "id": "2hop__599396_19320"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 12769,
+    "hash": "574354ab004eb948a8b500e8cf2c387f0d1e813df522f8dfdd8df8bc0e23ed80",
+    "need": 0,
+    "out": 66,
+    "result": "correct",
+    "tokens": 2904
+   },
+   "partial": {
+    "hash": "f9c0128d4b84bd5dad4d7877c02d524c0722f2350678caee3852cc15a725d930",
+    "need": 1,
+    "out": 118,
+    "result": "hold",
+    "tokens": 434
+   },
+   "pointer": {
+    "anchor_chars": 434,
+    "chars": 3477,
+    "hash": "3add6c29af782a33e9eee5892f0238cf7b99cd4eb1df312fc3272e314209abfa",
+    "need": 1,
+    "out": 105,
+    "recall": 2,
+    "result": "error",
+    "tokens": 435
+   },
+   "sender": {
+    "hash": "cc815287281f51bd07c2fc65a173c813edc8020ce1e776e9162ce8458cc3bb84",
+    "need": 1,
+    "out": 658,
+    "result": "error",
+    "tokens": 3533
+   },
+   "sufficient": {
+    "chars": 1956,
+    "hash": "79a561c8bf8ba71799c1846040b52a17cbd6307bfdca2f3b4a2073beadca57a1",
+    "need": 0,
+    "out": 63,
+    "result": "correct",
+    "tokens": 648
+   },
+   "top3": {
+    "anchor_chars": 283,
+    "chars": 5965,
+    "hash": "b30e0e39ed70b1606431ab1aa8d0f2c7db6c9c80dff7b9161168a8f4d1869545",
+    "need": 0,
+    "out": 71,
+    "recall": 1,
+    "result": "correct",
+    "tokens": 963
+   },
+   "top6": {
+    "anchor_chars": 289,
+    "chars": 7758,
+    "hash": "b58641109b1cc8000b9c877f65dc2f2d3fcbc72c71739648076142edfd312122",
+    "need": 0,
+    "out": 72,
+    "recall": 1,
+    "result": "correct",
+    "tokens": 1485
+   }
+  },
+  "id": "2hop__24697_578772"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 9699,
+    "hash": "4cbafee03847335048cefc5bdc1247fe2d5a8c36284774541d55f4916c3c6148",
+    "need": 1,
+    "out": 109,
+    "result": "error",
+    "tokens": 2678
+   },
+   "partial": {
+    "hash": "5baf0febf2ebbf05e5f4ca75b0e5218645b35a5ab8f636c86c49c49491601fda",
+    "need": 1,
+    "out": 51,
+    "result": "hold",
+    "tokens": 372
+   },
+   "pointer": {
+    "anchor_chars": 404,
+    "chars": 3466,
+    "hash": "d81855f2889ab3d6f5d7ee74b25bee3d4f8f67c92888db8bc73dad3c68cfa854",
+    "need": 1,
+    "out": 99,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 451
+   },
+   "sender": {
+    "hash": "2c3d2baa0315c7c47b2d7fb7806a23d0f2a596c4de12dd2e577b136156a78abc",
+    "need": 1,
+    "out": 697,
+    "result": "error",
+    "tokens": 3303
+   },
+   "sufficient": {
+    "chars": 964,
+    "hash": "6475a8b909bda1dd0703b558ce334d5d5aa904ff278ff160bfe4269adb83155f",
+    "need": 1,
+    "out": 72,
+    "result": "hold",
+    "tokens": 447
+   },
+   "top3": {
+    "anchor_chars": 331,
+    "chars": 4656,
+    "hash": "296c2959a5cdaef39d0700a9716b2991752d2aa0fb2d3af1097108bde2b08a60",
+    "need": 1,
+    "out": 76,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 855
+   },
+   "top6": {
+    "anchor_chars": 383,
+    "chars": 5909,
+    "hash": "107581fd5c7f1caa250eb52f37fa08e0ae40f119ffab94a00eda1a30a6d74db8",
+    "need": 1,
+    "out": 98,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1509
+   }
+  },
+  "id": "2hop__78873_461854"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 15015,
+    "hash": "36f142ba97ec90cec2686caec10c188077f319d4beca69afa7081037b6b8c152",
+    "need": 0,
+    "out": 73,
+    "result": "error",
+    "tokens": 3359
+   },
+   "partial": {
+    "hash": "788bf79deb53455fd8181646845aed7db038806464d267083cc7ce1261d12a02",
+    "need": 0,
+    "out": 65,
+    "result": "correct",
+    "tokens": 348
+   },
+   "pointer": {
+    "anchor_chars": 456,
+    "chars": 2289,
+    "hash": "b55903c17d36d6b7a458a0341062cf89a82d4e2cccedf22c42ee8ae2976cdf89",
+    "need": 1,
+    "out": 116,
+    "recall": 2,
+    "result": "error",
+    "tokens": 448
+   },
+   "sender": {
+    "hash": "d9c8ac576c28c5502d7aec9b9a1f4f897733981766f8bf676f15cd1be55ae787",
+    "need": 1,
+    "out": 850,
+    "result": "hold",
+    "tokens": 4173
+   },
+   "sufficient": {
+    "chars": 1324,
+    "hash": "0bf656d793e2ed2c861d43a84035c83062889f8f9d00fca50a162112d292b17b",
+    "need": 1,
+    "out": 81,
+    "result": "error",
+    "tokens": 524
+   },
+   "top3": {
+    "anchor_chars": 342,
+    "chars": 6603,
+    "hash": "aac44fe371f2287708dd1c04b750172178a89a2db099eaa401906edaaa6089ef",
+    "need": 1,
+    "out": 71,
+    "recall": 2,
+    "result": "error",
+    "tokens": 1132
+   },
+   "top6": {
+    "anchor_chars": 266,
+    "chars": 9928,
+    "hash": "c0006d5ad210142b3321d63f5c069728274762c2f8e26fc2fbd68a5b24aa4300",
+    "need": 0,
+    "out": 72,
+    "recall": 2,
+    "result": "error",
+    "tokens": 1538
+   }
+  },
+  "id": "2hop__62951_64006"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 7340,
+    "hash": "1f77f22b71cb6168fe503a179e63468890e5da08c04057004b09c177b01b0ce4",
+    "need": 0,
+    "out": 56,
+    "result": "correct",
+    "tokens": 1975
+   },
+   "partial": {
+    "hash": "e45b6acae5ab2d884346b02f65f500f9096aca4032e57f4b2dd9fc803ca0e93b",
+    "need": 1,
+    "out": 80,
+    "result": "hold",
+    "tokens": 327
+   },
+   "pointer": {
+    "anchor_chars": 314,
+    "chars": 1476,
+    "hash": "5df3ae32f1065510df9246195aa4366b6853bd8b16bfdf3b879055bbbb7dc9ee",
+    "need": 1,
+    "out": 79,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 420
+   },
+   "sender": {
+    "hash": "dc1ff242525cbbaa0667822a070c3f04bf0f271aca91ad79623a81e552bac4a1",
+    "need": 1,
+    "out": 461,
+    "result": "error",
+    "tokens": 2417
+   },
+   "sufficient": {
+    "chars": 1042,
+    "hash": "8472a6741ff51bf0cf25f9a97c5cf52f87937d7b20cffd2f170d71e7f3ddedc3",
+    "need": 0,
+    "out": 58,
+    "result": "correct",
+    "tokens": 443
+   },
+   "top3": {
+    "anchor_chars": 217,
+    "chars": 3133,
+    "hash": "de0ec59c4e23be9deefbad203c37d99350fd7de87b81d2cab2d8d2da81e43650",
+    "need": 0,
+    "out": 58,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 693
+   },
+   "top6": {
+    "anchor_chars": 217,
+    "chars": 3858,
+    "hash": "d870b602177ba852506f0d4347cd8b82476f19c0e2eaa2f8d7025d07df92a5fa",
+    "need": 0,
+    "out": 58,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 966
+   }
+  },
+  "id": "2hop__95687_577502"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 17302,
+    "hash": "c4816ea5aa69c976e328746f8f160704e1eec50575fa066e8d2137fdb6bb9113",
+    "need": 1,
+    "out": 119,
+    "result": "hold",
+    "tokens": 4018
+   },
+   "partial": {
+    "hash": "27113da3c2948ff3a607346dcd3b9c48f7b90badac44a41284663e335242b621",
+    "need": 1,
+    "out": 94,
+    "result": "hold",
+    "tokens": 318
+   },
+   "pointer": {
+    "anchor_chars": 230,
+    "chars": 4203,
+    "hash": "fa53c4b600bb588857db185194fcda7b111b3db537389da8e3748e15fb900ce5",
+    "need": 0,
+    "out": 54,
+    "recall": 1,
+    "result": "correct",
+    "tokens": 386
+   },
+   "sender": {
+    "hash": "7534fe18f3c972a52e18303ebc0a6a9224ed6eb4411d4d6849fde510698895c2",
+    "need": 1,
+    "out": 850,
+    "result": "hold",
+    "tokens": 4786
+   },
+   "sufficient": {
+    "chars": 1280,
+    "hash": "6b2974687705abcd143759d3e3ab89a987b8f39d6cb5ed66c867f206a09d949c",
+    "need": 0,
+    "out": 76,
+    "result": "correct",
+    "tokens": 517
+   },
+   "top3": {
+    "anchor_chars": 386,
+    "chars": 6488,
+    "hash": "438ccc9371bc91b7a2faced984f59327d102415455ac61ff2eb10c5856ac28d3",
+    "need": 1,
+    "out": 83,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 1220
+   },
+   "top6": {
+    "anchor_chars": 587,
+    "chars": 10366,
+    "hash": "2407bd3fba43f80cfd5ba21a3bd26a4ba51accf00728d6aad36d72884adf7278",
+    "need": 1,
+    "out": 126,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1661
+   }
+  },
+  "id": "2hop__576118_25719"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 13717,
+    "hash": "c9c6a985e44a8610cddf21e75b5f6e9b23e8edc778aed200047bcbb0ced983ec",
+    "need": 0,
+    "out": 74,
+    "result": "correct",
+    "tokens": 3043
+   },
+   "partial": {
+    "hash": "f5c035e418281574190ca325ae4f6c99a5796f895ddc561a5e56432af9534c53",
+    "need": 0,
+    "out": 58,
+    "result": "correct",
+    "tokens": 351
+   },
+   "pointer": {
+    "anchor_chars": 494,
+    "chars": 2979,
+    "hash": "73fd58fbf4d2100726e5ae6cf6a3b2a4e506747253a1cce2fb330fb4ce2b7361",
+    "need": 1,
+    "out": 118,
+    "recall": 0,
+    "result": "error",
+    "tokens": 459
+   },
+   "sender": {
+    "hash": "4520669127f2a185f1bf54dd7afc4d24c82b41471a1426e09cba590d83692515",
+    "need": 1,
+    "out": 604,
+    "result": "correct",
+    "tokens": 3610
+   },
+   "sufficient": {
+    "chars": 1054,
+    "hash": "0add276796be8bdd8189200c2222b421f070e8c5cc0541b2cdfa4ef5eebc7dcb",
+    "need": 0,
+    "out": 61,
+    "result": "correct",
+    "tokens": 456
+   },
+   "top3": {
+    "anchor_chars": 238,
+    "chars": 5299,
+    "hash": "0b389dcc16ad33982cc66c2e0f13b6334cddf78a706b531fc6ad39fc13ca9f1d",
+    "need": 0,
+    "out": 57,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 832
+   },
+   "top6": {
+    "anchor_chars": 303,
+    "chars": 7180,
+    "hash": "52072429b25141bf8b3d9deefd04cc6c824b19eda7f8adc439cd82c6d92fbf84",
+    "need": 0,
+    "out": 71,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 1336
+   }
+  },
+  "id": "2hop__10900_21567"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 9106,
+    "hash": "bf0a7f91b80ea8ffc29b990c1f858a27025b839b2e30e43b990627f879e18f7d",
+    "need": 1,
+    "out": 82,
+    "result": "hold",
+    "tokens": 2374
+   },
+   "partial": {
+    "hash": "d0e8a3a3bb2369f33f39d217a264cf82d1e90883229415c6d198e320b7875f41",
+    "need": 1,
+    "out": 105,
+    "result": "hold",
+    "tokens": 355
+   },
+   "pointer": {
+    "anchor_chars": 397,
+    "chars": 2185,
+    "hash": "68a0eb3a88ebbd4414d3d43abfec6fbd22d977e65b3c659414d2f476f3fa33f3",
+    "need": 1,
+    "out": 93,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 438
+   },
+   "sender": {
+    "hash": "aee91f987f1fb85e53c4e8fa398bc48637d3a1796af56871abd3ff4fa231bea4",
+    "need": 1,
+    "out": 595,
+    "result": "error",
+    "tokens": 2924
+   },
+   "sufficient": {
+    "chars": 1040,
+    "hash": "ad8ae78ab4f32b1f25c4fb5eddfc849cc28c07ea0b7a881662438cb91c45cb2c",
+    "need": 1,
+    "out": 79,
+    "result": "hold",
+    "tokens": 481
+   },
+   "top3": {
+    "anchor_chars": 313,
+    "chars": 3149,
+    "hash": "2e0ceff0922ca2c303fe7591a78045c59564d720123de1b94558b998280117c7",
+    "need": 1,
+    "out": 70,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 844
+   },
+   "top6": {
+    "anchor_chars": 272,
+    "chars": 4502,
+    "hash": "e71871de0335a997119996428964f0f74c3ad9d96d73102d8256fe43b85283fe",
+    "need": 1,
+    "out": 59,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1113
+   }
+  },
+  "id": "2hop__51760_122023"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 12701,
+    "hash": "020dbb05d013d8ddf479d478893b1e5485b2975b6bb314f63f8fc3889269b01e",
+    "need": 1,
+    "out": 120,
+    "result": "hold",
+    "tokens": 3121
+   },
+   "partial": {
+    "hash": "0cc4b158e0230a07505d059b6d4859bf8bbf222c8fdad8ca88aee2f6ee4a7701",
+    "need": 1,
+    "out": 96,
+    "result": "hold",
+    "tokens": 501
+   },
+   "pointer": {
+    "anchor_chars": 612,
+    "chars": 2632,
+    "hash": "7920e59edd1ebe29d74ea470214a805cb9735caf46ad3257e706f4cdef092af2",
+    "need": 1,
+    "out": 134,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 487
+   },
+   "sender": {
+    "hash": "802943b10b2c390739187c9f2ef850ff56f019c42943a586d7ccfe87aba14342",
+    "need": 1,
+    "out": 780,
+    "result": "error",
+    "tokens": 3818
+   },
+   "sufficient": {
+    "chars": 2164,
+    "hash": "f9db9d04a9633f1f2cec2b30c697f9f9e3d4238c2b9b7e139f668331a2df2df3",
+    "need": 0,
+    "out": 85,
+    "result": "error",
+    "tokens": 731
+   },
+   "top3": {
+    "anchor_chars": 624,
+    "chars": 5918,
+    "hash": "2e77e50ea8c70253838148973fcbe23b25d99902d3df2fed777a8e1b740ec080",
+    "need": 1,
+    "out": 135,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 992
+   },
+   "top6": {
+    "anchor_chars": 332,
+    "chars": 7642,
+    "hash": "c5cd3279ca08260c94c8c3978442f6fa07e472d7a6c9e001ef47aafba42932e5",
+    "need": 0,
+    "out": 77,
+    "recall": 2,
+    "result": "error",
+    "tokens": 1623
+   }
+  },
+  "id": "2hop__2148_78851"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 14488,
+    "hash": "099c7bd9b57f67e225cd301a64642633dba2047b3365a6e08be45b60ff736267",
+    "need": 0,
+    "out": 98,
+    "result": "error",
+    "tokens": 3295
+   },
+   "partial": {
+    "hash": "c1cf2f27f1d6068592c844152b6219f526a1e2173370ce11b755e17105b26d4f",
+    "need": 1,
+    "out": 60,
+    "result": "hold",
+    "tokens": 564
+   },
+   "pointer": {
+    "anchor_chars": 653,
+    "chars": 3778,
+    "hash": "afcb82b8012c58b46f4a815e564612f4bdb55b3b80e27677bac00dfec0144b78",
+    "need": 1,
+    "out": 155,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 492
+   },
+   "sender": {
+    "hash": "5da1f79371fb409f2c40b332f77e25747cd8f14aab682e365699f2a5dbffc253",
+    "need": 1,
+    "out": 848,
+    "result": "error",
+    "tokens": 4082
+   },
+   "sufficient": {
+    "chars": 2262,
+    "hash": "57d8beddd938ef2afadd9196a8ca5d32df3cb058bf77fd205a97917ab36afa5a",
+    "need": 0,
+    "out": 109,
+    "result": "error",
+    "tokens": 754
+   },
+   "top3": {
+    "anchor_chars": 733,
+    "chars": 6565,
+    "hash": "4ec9b51eb3adba626b884f84acc2d008cbed9279c64f5ee1303f39ca1aaecd9a",
+    "need": 1,
+    "out": 171,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1023
+   },
+   "top6": {
+    "anchor_chars": 312,
+    "chars": 9181,
+    "hash": "6640698a8ed39c0dcdd07a25c12b598980a1425e2307660dbed4e43049994c57",
+    "need": 1,
+    "out": 72,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1764
+   }
+  },
+  "id": "2hop__48784_70131"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 8578,
+    "hash": "a6d05491b3d8f610502dbe4efc098e45125d7406e53506d36b25b600287589c1",
+    "need": 0,
+    "out": 49,
+    "result": "correct",
+    "tokens": 2316
+   },
+   "partial": {
+    "hash": "605698956d197bb2a2b89f203ca26bf996de7b34eab581d1e41f5cc4e649224b",
+    "need": 0,
+    "out": 65,
+    "result": "correct",
+    "tokens": 307
+   },
+   "pointer": {
+    "anchor_chars": 278,
+    "chars": 1888,
+    "hash": "d5516994e93cf785db4617a9e82b6a087f6b31824c70b18a69e98dbb8e04a104",
+    "need": 0,
+    "out": 73,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 406
+   },
+   "sender": {
+    "hash": "97aa7e11ed51091b0f55edd619a175363984275294c8be786f9ead6a699506a7",
+    "need": 1,
+    "out": 562,
+    "result": "correct",
+    "tokens": 2866
+   },
+   "sufficient": {
+    "chars": 1027,
+    "hash": "943d4d946330303e68d873aa3e1c893a3903f85bc16cafe0556e204496e1768c",
+    "need": 0,
+    "out": 50,
+    "result": "correct",
+    "tokens": 426
+   },
+   "top3": {
+    "anchor_chars": 385,
+    "chars": 3344,
+    "hash": "131c4e6807be268861902784eda4df0db259152ae14337cd31991cb0a21dcc1f",
+    "need": 1,
+    "out": 87,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 743
+   },
+   "top6": {
+    "anchor_chars": 191,
+    "chars": 4776,
+    "hash": "297b115ba5410cd0db5dc1bfd0c9a8a256621c86027163a9c3c7331ebbba4b59",
+    "need": 0,
+    "out": 48,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 1005
+   }
+  },
+  "id": "2hop__85325_88165"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 8802,
+    "hash": "50a27bf934eed88f0945d1467efc9b507aa7eca418bc91fc0356d984350587a5",
+    "need": 0,
+    "out": 58,
+    "result": "correct",
+    "tokens": 2258
+   },
+   "partial": {
+    "hash": "f8d67818c0f668230544e4bb8ceac5588b0e443e7fe36d5885b0f8d07761e218",
+    "need": 0,
+    "out": 52,
+    "result": "correct",
+    "tokens": 348
+   },
+   "pointer": {
+    "anchor_chars": 258,
+    "chars": 1940,
+    "hash": "6f1272bc4896d317576257a5bca07e3150d94d6f5f84a51dc79d89b427043cb3",
+    "need": 1,
+    "out": 70,
+    "recall": 2,
+    "result": "error",
+    "tokens": 428
+   },
+   "sender": {
+    "hash": "8b19c07f42144642ff3e75f2eb2992acac4a5a27b934bf324e010a201e0e3996",
+    "need": 1,
+    "out": 383,
+    "result": "correct",
+    "tokens": 2620
+   },
+   "sufficient": {
+    "chars": 853,
+    "hash": "0891e8e1a90f3663f704ca02fec36625214700cc3c8e1ad676f68d41a9328217",
+    "need": 0,
+    "out": 58,
+    "result": "correct",
+    "tokens": 411
+   },
+   "top3": {
+    "anchor_chars": 309,
+    "chars": 4329,
+    "hash": "5313615b9a051ac9b6ddeabf14345743cda6f8b8c9c2bb2900e7231dd8bcb2f8",
+    "need": 1,
+    "out": 74,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 888
+   },
+   "top6": {
+    "anchor_chars": 275,
+    "chars": 5251,
+    "hash": "273b12196ab14003dd2d64fff0454a80c305907ba609e7e718c1aec0f263780d",
+    "need": 1,
+    "out": 69,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1099
+   }
+  },
+  "id": "2hop__136179_13529"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 8639,
+    "hash": "3153e4fe4a570848bea913801772d5e2711ae77a309b41cc3677bb0b16afefe7",
+    "need": 1,
+    "out": 84,
+    "result": "hold",
+    "tokens": 2473
+   },
+   "partial": {
+    "hash": "cc8a71544120ccfaa13ed95af421ea7bd6a0f63fff6b16c47756a5c480716fcd",
+    "need": 1,
+    "out": 80,
+    "result": "hold",
+    "tokens": 308
+   },
+   "pointer": {
+    "anchor_chars": 286,
+    "chars": 1841,
+    "hash": "43eda6e3da1d6f1b0258dd08d3bc960d3bae5f3dc585b74411948712aac57a09",
+    "need": 1,
+    "out": 76,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 440
+   },
+   "sender": {
+    "hash": "c8b6084375708fa4a6b26a6e9f9792c9fcc8c69de2067655c32e61afa5150d0c",
+    "need": 1,
+    "out": 479,
+    "result": "error",
+    "tokens": 2905
+   },
+   "sufficient": {
+    "chars": 556,
+    "hash": "cb0d061fc61be7d8aa053c3a04199be3d586a1cdab2c5584ae0ea1f25de0da4a",
+    "need": 1,
+    "out": 75,
+    "result": "hold",
+    "tokens": 392
+   },
+   "top3": {
+    "anchor_chars": 316,
+    "chars": 3208,
+    "hash": "597cdf5b66f826ed32f84926dcf6b3694aab10cfc07f18f492930808f0e7cceb",
+    "need": 1,
+    "out": 78,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 724
+   },
+   "top6": {
+    "anchor_chars": 263,
+    "chars": 3984,
+    "hash": "03ea95b0ff926f5244db01aef49121aafe4204dd6add88647dd2fed91ea9b47a",
+    "need": 1,
+    "out": 63,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1178
+   }
+  },
+  "id": "2hop__153532_72380"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 7006,
+    "hash": "188baaf4c4eb87f082d11e3ccd796bd8df8da09a711142efa54991bda405f311",
+    "need": 1,
+    "out": 62,
+    "result": "hold",
+    "tokens": 1771
+   },
+   "partial": {
+    "hash": "81b132ea1a0df4d02de1ce150d4f9d2c025787debdd6efe15c3a799be6929636",
+    "need": 1,
+    "out": 81,
+    "result": "hold",
+    "tokens": 309
+   },
+   "pointer": {
+    "anchor_chars": 350,
+    "chars": 1358,
+    "hash": "f705f8e567625e41508694d074536335f2e20b446592b08d153f06a2786e2501",
+    "need": 1,
+    "out": 84,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 421
+   },
+   "sender": {
+    "hash": "b586f9ae99e7777ab5d830f1aa6f6a0b1ae3f25d1fcd48c2add3ac27046bbfd8",
+    "need": 1,
+    "out": 478,
+    "result": "error",
+    "tokens": 2224
+   },
+   "sufficient": {
+    "chars": 887,
+    "hash": "7dedebc6cc0a7ede3759b00dffe9aabb5b635c0f2f74dc3aa282a557db0032a1",
+    "need": 1,
+    "out": 91,
+    "result": "hold",
+    "tokens": 428
+   },
+   "top3": {
+    "anchor_chars": 302,
+    "chars": 2489,
+    "hash": "209ae38d8669a3969eb0182bef37e496698c8dc9eaf5a58f8a8e6c36c48c5411",
+    "need": 1,
+    "out": 71,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 621
+   },
+   "top6": {
+    "anchor_chars": 302,
+    "chars": 3168,
+    "hash": "a6204bdbbba63851edcda10d8d85b16b5c270e41e28bf33fb24b3b0776a7532f",
+    "need": 1,
+    "out": 71,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 777
+   }
+  },
+  "id": "2hop__256778_131879"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 10290,
+    "hash": "26b33aaa571b6c7a224620a1e820768db4786ea302d52391cc05ff6207ae40b9",
+    "need": 0,
+    "out": 65,
+    "result": "correct",
+    "tokens": 2606
+   },
+   "partial": {
+    "hash": "ae6b8a5197cad57d5e479600f9514054413a9d59169a4e2b5c420ebb2295b9f3",
+    "need": 1,
+    "out": 67,
+    "result": "hold",
+    "tokens": 268
+   },
+   "pointer": {
+    "anchor_chars": 328,
+    "chars": 2484,
+    "hash": "91c3e2dfdf5cf8b38226cb3579cdf6adf8015b284601e5a463e87c811f20ece1",
+    "need": 1,
+    "out": 82,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 404
+   },
+   "sender": {
+    "hash": "50daf7aa8ac200cac102a9602c5569b81850301e7c84da1077453ad4de9fbf3c",
+    "need": 1,
+    "out": 673,
+    "result": "error",
+    "tokens": 3251
+   },
+   "sufficient": {
+    "chars": 710,
+    "hash": "94984b3638b4933c9f4c174fa99fcf0cf7ed8d65eaacba4d4fa1dad105fc4f1b",
+    "need": 0,
+    "out": 55,
+    "result": "correct",
+    "tokens": 374
+   },
+   "top3": {
+    "anchor_chars": 485,
+    "chars": 4129,
+    "hash": "7962a8412770d6460f2a44040723e7879a451e07a7fd794948d7833b34448899",
+    "need": 1,
+    "out": 122,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 774
+   },
+   "top6": {
+    "anchor_chars": 341,
+    "chars": 5377,
+    "hash": "1cd79c7cd05b0f1f53d011a1dc45e1d55e5170ce010a8c752b491918cdf5ab4d",
+    "need": 1,
+    "out": 73,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 1026
+   }
+  },
+  "id": "2hop__179149_396277"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 13380,
+    "hash": "bc2ac9f46b9d4563fe4e5f8fe52a4c911e03020097fcf221030e1cc23d662e77",
+    "need": 0,
+    "out": 67,
+    "result": "error",
+    "tokens": 3128
+   },
+   "partial": {
+    "hash": "355aab853eb9b61658044b6e946f5df258ae76342655a76612c207b6c9f802fc",
+    "need": 1,
+    "out": 93,
+    "result": "error",
+    "tokens": 524
+   },
+   "pointer": {
+    "anchor_chars": 376,
+    "chars": 2790,
+    "hash": "2a2be3aa6b602bc7b105dd8dea47224b4fd406fb4f6a02ab3758e4a3967ec1c3",
+    "need": 1,
+    "out": 84,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 425
+   },
+   "sender": {
+    "hash": "e12b95390bf5836647d95022dddb9c7cfabe0a300497fcd53e639b03d9f97262",
+    "need": 1,
+    "out": 599,
+    "result": "correct",
+    "tokens": 3697
+   },
+   "sufficient": {
+    "chars": 1565,
+    "hash": "82cac3d3f226bb5b14c4a6c41c59384011f7d2b27a088aa82d64725bb4027482",
+    "need": 1,
+    "out": 113,
+    "result": "hold",
+    "tokens": 620
+   },
+   "top3": {
+    "anchor_chars": 346,
+    "chars": 5307,
+    "hash": "8dd793789d995ffa05413e7fc6a45749357db089f357981b95017f04c9556071",
+    "need": 0,
+    "out": 90,
+    "recall": 2,
+    "result": "error",
+    "tokens": 984
+   },
+   "top6": {
+    "anchor_chars": 433,
+    "chars": 6843,
+    "hash": "d0d32f22460cad343908d0820a204e22bd5f5fd31d384e472c9c4fcac7d6cd39",
+    "need": 1,
+    "out": 114,
+    "recall": 2,
+    "result": "error",
+    "tokens": 1408
+   }
+  },
+  "id": "2hop__434218_29898"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 16399,
+    "hash": "4d96525f9e454f2eb435e4370a7bf6152d4107b8c44b44a1d3a2b3294d71d57a",
+    "need": 0,
+    "out": 58,
+    "result": "correct",
+    "tokens": 3826
+   },
+   "partial": {
+    "hash": "c7fd72927a5a9cc44f3c07cb4eacda421a5cd77108b23e14e867b43fc8a25704",
+    "need": 1,
+    "out": 55,
+    "result": "hold",
+    "tokens": 625
+   },
+   "pointer": {
+    "anchor_chars": 366,
+    "chars": 4561,
+    "hash": "d2454a8e1be3c2af3850317fe6621bfd0dca1b7e391d3f1d3d5a1521bc44f0a2",
+    "need": 0,
+    "out": 89,
+    "recall": 1,
+    "result": "correct",
+    "tokens": 401
+   },
+   "sender": {
+    "hash": "990dc3e3a6bfa2966159b20fcc9366b0f03b75b9c53771e22c5f09399aa50db7",
+    "need": 1,
+    "out": 386,
+    "result": "correct",
+    "tokens": 4191
+   },
+   "sufficient": {
+    "chars": 2198,
+    "hash": "2ebc594b4122be369b36d9f3e210093fc165ed7ad6096ffa7dd49d3b67bfb5bd",
+    "need": 0,
+    "out": 58,
+    "result": "correct",
+    "tokens": 741
+   },
+   "top3": {
+    "anchor_chars": 262,
+    "chars": 6176,
+    "hash": "5838d8db75ac2f026aebe843ed4bdf8a97db8889d812f05f0f8a44008cfdd993",
+    "need": 1,
+    "out": 65,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1223
+   },
+   "top6": {
+    "anchor_chars": 260,
+    "chars": 8143,
+    "hash": "2221eb78bff7d4f29ec657da53c8803a186a571ab8f24f0c7e9ac1522e7365a5",
+    "need": 1,
+    "out": 65,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1688
+   }
+  },
+  "id": "2hop__16632_110014"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 14506,
+    "hash": "680209ed0448fa88b9775ad70d28fd8cb24d016f395cc2e3ccdf80541b4f9632",
+    "need": 1,
+    "out": 112,
+    "result": "hold",
+    "tokens": 3833
+   },
+   "partial": {
+    "hash": "e18f4a6b908bc1e1c289944d1ce4ba49bdbae0db78c570c3fa6d6fc55b1df21b",
+    "need": 1,
+    "out": 76,
+    "result": "hold",
+    "tokens": 357
+   },
+   "pointer": {
+    "anchor_chars": 356,
+    "chars": 4006,
+    "hash": "6f9ef5491ef13eb79fa7746367bcee180fccd30e83f5d5d3520d4b28bcf9b238",
+    "need": 1,
+    "out": 79,
+    "recall": 0,
+    "result": "hold",
+    "tokens": 413
+   },
+   "sender": {
+    "hash": "7c223eca0ccfd5b3c9d076be717b4ff9d94b080e57751897fcc40d089cd86a47",
+    "need": 1,
+    "out": 850,
+    "result": "hold",
+    "tokens": 4608
+   },
+   "sufficient": {
+    "chars": 1198,
+    "hash": "1ac8c3ebacb3fad983d3e362019d4fc0800f4f32a52800619d75246c1275b5f0",
+    "need": 1,
+    "out": 93,
+    "result": "hold",
+    "tokens": 527
+   },
+   "top3": {
+    "anchor_chars": 362,
+    "chars": 5950,
+    "hash": "8b588743eae2ba64dfe8d09c272b4aee09709890cf348d272643fdfce323c454",
+    "need": 1,
+    "out": 83,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1139
+   },
+   "top6": {
+    "anchor_chars": 407,
+    "chars": 8301,
+    "hash": "b48f748b40bab6a71f5658ff3fb747d66beb2c89cf193af96bb5988b12aba699",
+    "need": 1,
+    "out": 95,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1647
+   }
+  },
+  "id": "2hop__57638_615257"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 8305,
+    "hash": "d78ae3a7c97f6bac73686652d8d408e364e2c8978a0a0c083f997ad004406350",
+    "need": 0,
+    "out": 58,
+    "result": "correct",
+    "tokens": 2217
+   },
+   "partial": {
+    "hash": "183447b51e8c004b0acc410d2d8086bafb95dbda543df3b826376b294a9f1d56",
+    "need": 1,
+    "out": 58,
+    "result": "hold",
+    "tokens": 298
+   },
+   "pointer": {
+    "anchor_chars": 356,
+    "chars": 1226,
+    "hash": "6fcc3d198999c465a1039badaa2e9b5da01461485c5f111f2f850c9075ef8c49",
+    "need": 1,
+    "out": 88,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 420
+   },
+   "sender": {
+    "hash": "a35740b29ea54ec137134a0062ad4bb9c4404d51933ae456ef472e00fee131e0",
+    "need": 1,
+    "out": 427,
+    "result": "correct",
+    "tokens": 2623
+   },
+   "sufficient": {
+    "chars": 731,
+    "hash": "9d8a425d45baaa5f558eb2740277b124957a81cdebb6a15031571747d8e4f7a2",
+    "need": 0,
+    "out": 57,
+    "result": "correct",
+    "tokens": 402
+   },
+   "top3": {
+    "anchor_chars": 325,
+    "chars": 2019,
+    "hash": "ea3fa588395c3488e4bd6cf6a78eec1c33fa5617ade1ddd67fca667c92bf3872",
+    "need": 1,
+    "out": 78,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 626
+   },
+   "top6": {
+    "anchor_chars": 257,
+    "chars": 4066,
+    "hash": "2d30b8c31a9b681fc5734319c3efd8d22a80b94cc20de51b474741b0933bd64b",
+    "need": 1,
+    "out": 61,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 813
+   }
+  },
+  "id": "2hop__763840_144857"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 5499,
+    "hash": "e50ccb6a18a12a961cb49db3668713c335c47910690370f5c1f2d9895eef0d02",
+    "need": 0,
+    "out": 50,
+    "result": "error",
+    "tokens": 1566
+   },
+   "partial": {
+    "hash": "20b0b8df6de079336666a67b2fb5dc455347ab8ebc57e2fc18aac955c8b7ca9b",
+    "need": 0,
+    "out": 43,
+    "result": "error",
+    "tokens": 284
+   },
+   "pointer": {
+    "anchor_chars": 310,
+    "chars": 2321,
+    "hash": "b8776e5732b351c2d195dbfbbcc6e3dfe9fa4d0e8b31c69e3b7106f9796b8251",
+    "need": 1,
+    "out": 65,
+    "recall": 1,
+    "result": "hold",
+    "tokens": 427
+   },
+   "sender": {
+    "hash": "b9f877c4e74da918b920b6fac2d5e3c40094f80940c9be86796312ad691f75a2",
+    "need": 1,
+    "out": 391,
+    "result": "error",
+    "tokens": 1944
+   },
+   "sufficient": {
+    "chars": 721,
+    "hash": "b3d23b0f89fbfb01e3b61518b9b3b742e96a067f298ea7f154153a1a82d5e7e7",
+    "need": 0,
+    "out": 47,
+    "result": "error",
+    "tokens": 359
+   },
+   "top3": {
+    "anchor_chars": 171,
+    "chars": 2945,
+    "hash": "422c2d4e7122d836edacf6c9bc3c58c6a810f1a82de6c87e8a50acd4c38e415e",
+    "need": 0,
+    "out": 47,
+    "recall": 1,
+    "result": "error",
+    "tokens": 822
+   },
+   "top6": {
+    "anchor_chars": 177,
+    "chars": 3448,
+    "hash": "c50249fa2e51889643380047f10f32b2520aa9f1ce91dc193409884963a8ae55",
+    "need": 0,
+    "out": 47,
+    "recall": 1,
+    "result": "error",
+    "tokens": 1015
+   }
+  },
+  "id": "2hop__704217_82341"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 10894,
+    "hash": "71a3a16d9675da35ca418b1f2fb27e69a472490158e91f2f6824bbbc72519b6c",
+    "need": 1,
+    "out": 85,
+    "result": "hold",
+    "tokens": 2643
+   },
+   "partial": {
+    "hash": "8aa8da7e1aef3e04c3524957dbf014ed32cd298a45ea568795ae3534de38d5b3",
+    "need": 0,
+    "out": 59,
+    "result": "error",
+    "tokens": 375
+   },
+   "pointer": {
+    "anchor_chars": 533,
+    "chars": 3133,
+    "hash": "85b21044d1f1cf033ae7cb12c6ef7742fa9ca804de85f0e1c68388f52efef699",
+    "need": 1,
+    "out": 135,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 468
+   },
+   "sender": {
+    "hash": "99382d301aaafd909498665fab9594d1a853b0be457e408df39824da79585e8c",
+    "need": 1,
+    "out": 504,
+    "result": "error",
+    "tokens": 3099
+   },
+   "sufficient": {
+    "chars": 1665,
+    "hash": "b0d5792d4f8ff11f8a421fad70ee3e54f881a16948f3ec3b67c2e6f9d39630b6",
+    "need": 0,
+    "out": 77,
+    "result": "error",
+    "tokens": 612
+   },
+   "top3": {
+    "anchor_chars": 308,
+    "chars": 4575,
+    "hash": "2b81fac1b17881032597a097b1a470fa927edd22d3212adedf83fb9842154575",
+    "need": 1,
+    "out": 79,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 885
+   },
+   "top6": {
+    "anchor_chars": 312,
+    "chars": 6372,
+    "hash": "db496f4531946e0d9da88a4e3d78444ad91ca299daa843a074c93e08363d1aae",
+    "need": 1,
+    "out": 81,
+    "recall": 2,
+    "result": "hold",
+    "tokens": 1260
+   }
+  },
+  "id": "2hop__29752_814677"
+ },
+ {
+  "atoms": {
+   "full": {
+    "chars": 12493,
+    "hash": "3f65343b9524c0ca5e98d206ec97453e08ae203ee59e0e8711364259069ebb7b",
+    "need": 0,
+    "out": 61,
+    "result": "correct",
+    "tokens": 2979
+   },
+   "partial": {
+    "hash": "1c04379ccd09e3ebe815535ba7d0195b0bf5d9658260b6ad1b740d00a4509aff",
+    "need": 1,
+    "out": 96,
+    "result": "hold",
+    "tokens": 460
+   },
+   "pointer": {
+    "anchor_chars": 390,
+    "chars": 3885,
+    "hash": "b5152edc78128b0ffc46fae058e694e148d614fb398c5f35e5e933bf2c45e83d",
+    "need": 1,
+    "out": 114,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 475
+   },
+   "sender": {
+    "hash": "a7cca3a3efd4e8f141f5a08bf4059cbe67b93466c24bc726cf02e702dc04f65e",
+    "need": 1,
+    "out": 598,
+    "result": "error",
+    "tokens": 3553
+   },
+   "sufficient": {
+    "chars": 1859,
+    "hash": "ebf3cf054f17bbf472c797bffb908fe30b52681ff84a505bffe1e59ea313baa6",
+    "need": 0,
+    "out": 56,
+    "result": "correct",
+    "tokens": 642
+   },
+   "top3": {
+    "anchor_chars": 218,
+    "chars": 4903,
+    "hash": "09f491e1efcbea9b6544951ecd4fa8c3d2a9b681eadb965778dbad266c4f1875",
+    "need": 0,
+    "out": 61,
+    "recall": 2,
+    "result": "correct",
+    "tokens": 929
+   },
+   "top6": {
+    "anchor_chars": 224,
+    "chars": 7200,
+    "hash": "3eef5b3b03814686bad0fb2a49a759afc158fcb870d33a50dce1eac2a831f04c",
+    "need": 0,
+    "out": 62,
+    "recall": 2,
+    "result": "error",
+    "tokens": 1480
+   }
+  },
+  "id": "2hop__16581_16569"
+ }
+]

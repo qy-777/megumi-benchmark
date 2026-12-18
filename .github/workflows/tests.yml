@@ -1,0 +1,17 @@
+name: Benchmark and archived QA
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --no-deps --require-hashes -r requirements-sdk.txt
+      - run: python -m pip install ".[test]"
+      - run: python -m pip check
+      - run: python -I -m pytest -q
+      - run: test -z "$(git status --porcelain)"

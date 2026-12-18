@@ -1,0 +1,76 @@
+"""Recompute every displayed comparison offline with Python 3.10+. No credentials."""
+import csv,os,sys,json,math,hashlib,subprocess
+from pathlib import Path
+from collections import Counter
+root=Path(__file__).resolve().parent
+os.chdir(root)
+def read(name):
+    with open(name,encoding='utf8') as f:return list(csv.DictReader(f))
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def emit(task,groups,pred=None):
+    base=groups['summary']
+    for name,data in groups.items():
+        assert len(data)==len(base)
+        c=Counter(x[0] for x in data)
+        w=sum(a=='correct' and b!='correct' for (a,_),(b,_) in zip(data,base))
+        l=sum(a!='correct' and b=='correct' for (a,_),(b,_) in zip(data,base))
+        n=w+l
+        p=min(1,2*sum(math.comb(n,i) for i in range(min(w,l)+1))/2**n)
+        total=sum(v for _,v in data)
+        estimate=pred.get(name,'-') if pred else '-'
+        print(task,name,len(data),c['correct'],c['error'],c['hold'],total,round(total/len(data),1),w,l,round(p,5),estimate,sep=',')
+def finance(r,a):
+    fee=sum(int(r[k+'_tokens']) for k in ['summary','base']+([] if a=='base' else [a])+([a+'_lookup'] if a in ['generic','target'] else []))
+    return ('hold' if not r[a] else 'correct' if math.isclose(float(r[a]),float(r['reference']),rel_tol=.005,abs_tol=.01) else 'error',fee)
+def task(domain):
+    folder='evidence' if domain=='fin' else 'search'
+    lock=json.loads(Path(folder+'/lock.json').read_bytes())
+    cond=lock['selection']['1.5'] if domain=='fin' else lock['chosen']
+    cal=lock['calibration'] if domain=='fin' else lock['cal']
+    print(folder,cond,sha(folder+'/lock.json'),sha(folder+'/test.csv'))
+    routes={'summary':'summary/base/base','full':'raw/base/base','fixed_query':'summary/target/target',
+        'ask_if_needed':'summary/base/target','always_recheck':'summary/generic/generic' if domain=='fin' else 'summary/rethink/rethink',
+        'MEGUMI':cond}
+    groups={}
+    pred={}
+    t=read(folder+'/test.csv')
+    ids=[r['id'] for r in t if r['packet']=='summary']
+    assert len(set(ids))==len(ids)==(40 if domain=='fin' else 60)
+    for name,k in routes.items():
+        packet,no,yes=k.split('/')
+        rows=[r for r in t if r['packet']==packet]
+        assert [r['id'] for r in rows]==ids
+        out=[]
+        for r in rows:
+            a=yes if int(r['need']) else no
+            out.append(finance(r,a) if domain=='fin' else (r[a],int(r[a+'_tokens'])))
+        groups[name]=out
+        pred[name]=round(cal[k]['correct']*100/(20 if domain=='fin' else 30),2)
+        if domain=='fin':
+            saved=next(r for r in read('evidence/scores.csv') if r['rule']==k) if name!='ask_if_needed' else None
+            if saved: assert int(saved['tokens'])==sum(x[1] for x in out)
+    rows=[r for r in read('search/structured.csv') if r['dataset']==domain]
+    assert [r['id'] for r in rows]==ids
+    for mode in ['visible','isolated']:
+        groups['posthoc_json_'+mode]=[(r[mode],int(r[mode+'_tokens'])) for r in rows]
+    emit(domain,groups,pred)
+if __name__=='__main__':
+    if not __debug__:sys.exit('Remove -O to enable verification')
+    for p,h in json.loads(Path('checksums.json').read_bytes()).items():assert sha(p)==h,p
+    subprocess.run([sys.executable,'-B','reproduce.py'],cwd='search',check=True,stdout=subprocess.DEVNULL)
+    print('task,arm,n,correct,error,hold,tokens,avg_tokens,wins_vs_summary,losses_vs_summary,exact_p,cal_accuracy_pct')
+    task('fin')
+    task('hop')
+    import scoring
+    os.chdir('wheels')
+    for split in ['probe_v1','probe']:
+        t=scoring.records(split)
+        groups={}
+        for name,p,a in [('summary','summary','base'),('full','raw','base'),('structured','brief','base'),
+                         ('fixed_query','summary','target'),('directory_pull','cells','target'),
+                         ('always_recheck','summary','generic'),('empty_lookup_control','brief','target')]:
+            if split=='probe_v1' and name=='empty_lookup_control':name='forced_query_v1'
+            groups[name]=[(scoring.grade(r[a],r['truth']),int(r[a+'_tokens'])) for r in t if r['packet']==p]
+        if split=='probe':assert all(not r['request'] for r in t if r['packet']=='brief')
+        emit(split,groups)
+    print('PASS: scored calls, input fingerprints, paired comparisons')

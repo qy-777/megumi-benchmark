@@ -1,0 +1,17 @@
+verified fb1f4bc74189bdbe1b22fd700f17848939577e5e92233461db62505d31ddb87e
+PASS paired routing, packet isolation, unavailable branches
+old rho 0.62925 MAE 0.06122
+four rho 0.37032 MAE 0.07523
+independent rho 0.6591 MAE 0.10408
+conditional rho 0.73903 MAE 0.09221
+pointer 0.3513 0.3505 0.2738 0.274 0.3833
+top3 0.4102 0.4169 0.3432 0.345 0.4146
+top6 0.4404 0.4497 0.3646 0.3673 0.4333
+summary 0.4821 0.5304 0.3525 0.3544 0.3646
+schema 0.4794 0.5234 0.2983 0.3038 0.4417
+stop 0.478 0.5669 0.4267 0.4267 0.4167
+pull 0.4673 0.5076 0.3067 0.3067 0.2167
+anchor 0.4673 0.5315 0.3167 0.3244 0.275
+full 0.5156 0.5156 0.36 0.36 0.55
+paired task bootstrap 95%, fixed fit, delta vs independent and vs four [[0.03299004 0.16557907]
+ [0.12146759 0.46090421]]

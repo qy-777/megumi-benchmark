@@ -1,0 +1,10 @@
+length exponent, sender weight alone, joint sender weight 0.06212895564679147 0.6666666666666666 0.6626069546262264
+sufficient -> full lost/gained/unchanged 2 0 34
+masked -> schema lost/gained/unchanged 2 0 13
+masked vs sender correctness disagreements 3
+model Spearman MAE
+legacy 0.499016 0.114804
+routing 0.502354 0.114051
+length 0.493963 0.107166
+sender_bias 0.530124 0.109388
+both 0.515288 0.102433

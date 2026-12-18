@@ -1,0 +1,29 @@
+SHA256 096e5e753905887f0a3160502838d517e5d23c44a8ffb9d963b147986e4ac892 f48c14a0883250f8542a9f796c2151695df95d006d36ef7168c9abdb4a5279a3
+probe 233254 tokens 195 calls 0.09021 USD peak uncached
+cal 341876 tokens 252 calls 0.13728 USD peak uncached
+test 1476486 tokens 1200 calls 0.58673 USD peak uncached
+Spearman (ties averaged) 0.6458147888758528
+choice top3/stop/pull rank 4 of 89
+protocol,correct,error,hold,tokens,mean_turns,prior_accuracy,p_vs_choice
+summary/stop/stop,25,16,19,210512,2,0.278,0.145996
+full,19,18,23,156027,1,0.472,1
+schema/stop/stop,15,21,24,224518,2,0.278,0.387695
+masked,19,15,26,218895,2,0.278,1
+summary/pull/pull,19,12,29,263903,3,0.222,1
+schema/stop/pull,16,25,19,270391,2.683,0.222,0.507812
+pointer/pull/pull,15,11,34,72118,2,0.404,0.21875
+top3/stop/pull,19,15,26,97786,1.717,0.565,1
+PASS
+Spearman accuracy 0.4990157281976443
+Spearman mean_tokens 0.9839884808390602
+Spearman mean_calls 0.9685833333593853
+summary/stop/stop avg_tokens 3508.53 choice advantage vs arm (wins losses exact_p) 3 9 0.14599609375
+full avg_tokens 2600.45 choice advantage vs arm (wins losses exact_p) 5 5 1
+schema/stop/stop avg_tokens 3741.97 choice advantage vs arm (wins losses exact_p) 8 4 0.3876953125
+masked avg_tokens 3648.25 choice advantage vs arm (wins losses exact_p) 5 5 1
+summary/pull/pull avg_tokens 4398.38 choice advantage vs arm (wins losses exact_p) 7 7 1
+schema/stop/pull avg_tokens 4506.52 choice advantage vs arm (wins losses exact_p) 6 3 0.5078125
+pointer/pull/pull avg_tokens 1201.97 choice advantage vs arm (wins losses exact_p) 5 1 0.21875
+top3/stop/pull avg_tokens 1629.77 choice advantage vs arm (wins losses exact_p) 0 0 1
+Schema visible -> masked Counter({('hold', 'hold'): 22, ('correct', 'correct'): 14, ('error', 'error'): 13, ('error', 'hold'): 4, ('error', 'correct'): 4, ('hold', 'error'): 1, ('correct', 'error'): 1, ('hold', 'correct'): 1})
+Initial -> chosen Counter({('hold', 'hold'): 25, ('correct', 'correct'): 11, ('hold', 'correct'): 8, ('error', 'error'): 7, ('hold', 'error'): 7, ('correct', 'error'): 1, ('error', 'hold'): 1})

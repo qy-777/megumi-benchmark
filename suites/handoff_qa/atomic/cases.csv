@@ -1,0 +1,61 @@
+id,need,retrieved_doc_ids,sender,summary,full,schema,masked,always_ask,ask_if_needed,request_first,chosen,chosen_tokens,chosen_turns
+2hop__71016_75184,1,5 6 12 13,error,hold,error,error,hold,hold,error,hold,hold,1777,2
+2hop__689472_52835,0,,correct,correct,correct,correct,correct,correct,correct,correct,correct,744,1
+2hop__20433_157939,1,14 3 17 12,error,hold,hold,hold,hold,hold,hold,hold,hold,2012,2
+2hop__64175_90973,0,,correct,correct,correct,correct,correct,correct,correct,correct,correct,925,1
+2hop__30905_189318,1,14 11 10 15,error,hold,hold,hold,hold,hold,hold,hold,hold,1995,2
+2hop__661847_288421,1,8 3 6 11,error,error,error,error,error,error,error,error,error,1758,2
+2hop__6827_55848,1,5 17 8 15,error,hold,hold,hold,hold,hold,hold,hold,hold,1866,2
+2hop__244193_461106,1,6 16 13 1,error,hold,hold,hold,hold,hold,hold,hold,hold,1713,2
+2hop__511454_120259,1,4 12 11 9,hold,hold,hold,hold,hold,hold,hold,hold,hold,1745,2
+2hop__88906_55840,0,,correct,correct,correct,correct,correct,correct,correct,correct,correct,779,1
+2hop__71165_807969,0,,error,error,error,error,error,error,error,error,error,829,1
+2hop__35566_17873,0,,hold,error,error,hold,error,error,error,error,error,882,1
+2hop__595747_31270,1,15 11 13 1,error,error,error,error,error,hold,error,hold,error,1888,2
+2hop__92385_2072,0,,correct,correct,correct,correct,correct,correct,correct,correct,error,712,1
+2hop__144784_623159,1,16 5 6 12,error,error,error,error,error,hold,error,error,error,1816,2
+2hop__115515_779396,1,18 7 8 13,error,hold,hold,hold,hold,hold,hold,hold,hold,2044,2
+2hop__87589_362941,1,4 15 5 2,error,error,error,error,error,hold,error,error,error,1789,2
+2hop__388523_75487,1,5 6 19 3,correct,correct,correct,correct,error,correct,correct,error,correct,2083,2
+2hop__335418_279684,1,16 14 6 8,error,correct,error,error,hold,hold,error,hold,hold,1572,2
+2hop__353836_80026,1,5 11 12 16,correct,correct,correct,correct,correct,error,correct,correct,correct,2129,2
+2hop__804417_126089,1,18 14 5 1,hold,hold,hold,hold,hold,hold,hold,hold,hold,1748,2
+2hop__2416_53663,0,,hold,hold,correct,hold,hold,error,error,hold,error,857,1
+2hop__705035_152093,1,2 1 11 18,hold,hold,hold,hold,hold,hold,hold,hold,hold,2178,2
+2hop__67057_52871,1,8 1 14 15,error,error,correct,error,error,hold,error,correct,correct,2151,2
+2hop__107238_64918,1,4 1 15 7,hold,hold,error,hold,hold,correct,error,hold,error,2517,2
+2hop__708145_30351,0,,correct,correct,error,correct,correct,correct,correct,correct,correct,864,1
+2hop__13106_158105,1,10 3 17 6,error,hold,hold,hold,hold,hold,hold,hold,hold,2229,2
+2hop__146919_29244,1,8 18 7 9,error,error,error,error,error,error,error,error,error,1890,2
+2hop__1667_40502,1,8 17 19 16,error,hold,hold,hold,hold,hold,hold,hold,hold,2081,2
+2hop__549146_223121,1,18 16 2 12,error,correct,error,error,error,hold,error,hold,error,1447,2
+2hop__15258_54866,1,3 16 13 19,error,hold,hold,hold,hold,hold,hold,hold,hold,2136,2
+2hop__57543_158262,1,18 17 19 0,error,hold,hold,hold,hold,hold,hold,hold,hold,2391,2
+2hop__567588_67465,0,,correct,correct,correct,correct,correct,correct,correct,correct,correct,787,1
+2hop__333020_69048,1,3 4 11 19,error,hold,hold,hold,hold,hold,hold,hold,hold,1333,2
+2hop__695432_18803,0,,error,correct,hold,error,correct,correct,error,correct,correct,795,1
+2hop__544760_35739,1,19 16 9 0,error,correct,correct,hold,hold,correct,hold,hold,hold,2134,2
+2hop__93145_54024,0,,error,error,error,error,hold,error,error,error,error,1191,1
+2hop__152027_141308,1,13 12 15 2,error,error,error,error,error,hold,error,hold,error,1673,2
+2hop__29368_29376,0,,error,error,error,error,error,error,error,error,correct,916,1
+2hop__107905_110222,1,8 0 2 5,correct,correct,correct,correct,correct,hold,correct,correct,correct,1513,2
+2hop__538735_3299,1,1 3 13 17,error,correct,correct,error,correct,hold,error,hold,correct,2138,2
+2hop__818692_113442,1,12 4 11 7,error,correct,correct,correct,correct,correct,correct,hold,correct,1914,2
+2hop__132854_417697,1,6 3 2 0,error,correct,hold,error,error,correct,error,hold,hold,1935,2
+2hop__245835_762148,0,,error,error,error,error,correct,error,error,error,error,787,1
+2hop__73717_653666,0,,correct,correct,correct,hold,correct,correct,correct,correct,correct,711,1
+2hop__223655_463572,0,,correct,correct,correct,correct,correct,correct,correct,correct,correct,725,1
+2hop__144658_599630,1,17 19 10 3,error,hold,hold,hold,hold,hold,hold,hold,hold,1837,2
+2hop__575188_342798,1,17 7 9 2,error,error,hold,error,error,error,error,hold,hold,1422,2
+2hop__170341_43945,1,0 5 8 11,error,error,error,error,error,error,error,error,error,2483,2
+2hop__21075_5028,1,10 0 4 8,correct,correct,hold,correct,correct,correct,correct,hold,hold,2576,2
+2hop__25788_990,0,,error,correct,correct,error,correct,correct,correct,correct,correct,792,1
+2hop__849534_122868,1,15 12 16 0,correct,correct,correct,correct,correct,hold,correct,correct,correct,1419,2
+2hop__424294_19033,1,16 18 4 6,error,correct,hold,error,hold,correct,error,hold,correct,1664,2
+2hop__25797_25855,1,0 7 10 18,correct,correct,correct,correct,correct,correct,correct,hold,hold,2409,2
+2hop__93230_319887,1,4 3 11 5,error,hold,hold,hold,hold,hold,hold,hold,hold,2320,2
+2hop__73719_510545,1,5 19 4 2,correct,correct,hold,hold,hold,correct,hold,hold,hold,2781,2
+2hop__2299_1783,1,10 9 19 4,error,correct,correct,correct,correct,hold,error,hold,hold,1771,2
+2hop__574496_123283,1,12 19 14 16,error,error,hold,hold,hold,hold,hold,hold,hold,1826,2
+2hop__683203_72813,0,,error,hold,error,hold,hold,error,error,correct,correct,717,1
+2hop__149983_108549,1,18 9 0 8,error,error,hold,hold,hold,hold,hold,hold,hold,1670,2

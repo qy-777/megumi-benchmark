@@ -1,0 +1,126 @@
+"""Run from an external cache directory containing MuSiQue dev hop.jsonl."""
+import sys, json, csv, time, os, random, re, itertools, threading
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+ROOT=Path(__file__).resolve().parent
+import atoms as a
+
+def cases():
+    used=set()
+    def ids(key):return set(key.split('__')[1].split('_'))
+    for split in ('probe','cal','test'):
+        for x in json.loads((a.ROOT/(split+'.json')).read_bytes()):used.update(ids(x['id']))
+        for x in csv.DictReader(open(ROOT.parent/'search'/(split+'.csv'))):used.update(ids(x['id']))
+    source=Path('hop.jsonl').read_bytes()
+    assert a.sha(source)==a.DIGEST
+    batch=[]
+    for d in sorted(map(json.loads,source.splitlines()),key=lambda x:a.sha(('atomic_factor1'+x['id']).encode())):
+        if not d['id'].startswith('2') or not d['answerable'] or ids(d['id'])&used:continue
+        batch.append(d)
+        used.update(ids(d['id']))
+    assert len(batch)>=184
+    return batch[:184]
+
+def setup():
+    pool=cases()
+    plan={'cal':[d['id'] for d in pool[:64]],'test':[d['id'] for d in pool[64:]]}
+    return plan,pool
+
+class Budget:
+    def __init__(self):
+        self.path=Path('charges.jsonl')
+        self.cost=sum(json.loads(l)['usd'] for l in self.path.read_text().splitlines()) if self.path.exists() else 0
+        self.reserved=0
+        self.mutex=threading.Lock()
+    def call(self,prompt,payload):
+        import httpx
+        body=dict(model='deepseek-flash',temperature=0,thinking={'type':'disabled'},max_tokens=850,
+            response_format={'type':'json_object'},messages=[dict(role='system',content=prompt),dict(role='user',content=json.dumps(payload,ensure_ascii=False))])
+        key=a.sha(json.dumps(body).encode())
+        p=Path('cache')/(key+'.json')
+        reserve=(len(json.dumps(body).encode())+256+850*4)*.30e-6
+        for attempt in range(3):
+            if p.exists():break
+            if '--live' not in sys.argv:raise ValueError('Missing cache: '+key)
+            with self.mutex:
+                if self.cost+self.reserved+reserve>10:raise RuntimeError('budget stop')
+                self.reserved+=reserve
+            cost=reserve
+            try:
+                res=httpx.post('https://api.deepseek.com/chat/completions',json=body,timeout=90,trust_env=False,
+                    headers={'Authorization':'Bearer '+os.environ['DEEPSEEK_API_KEY']})
+                if res.status_code!=200:raise RuntimeError(res.status_code)
+                b=res.json()
+                data=dict(text=b['choices'][0]['message']['content'],tokens=b['usage']['total_tokens'],out=b['usage']['completion_tokens'],model=b['model'],stop=b['choices'][0]['finish_reason'])
+                cost=.30e-6*(data['tokens']+3*data['out'])
+                p.write_text(json.dumps(data),encoding='utf8')
+            except (httpx.TransportError,RuntimeError):
+                if attempt==2:raise
+                time.sleep(2**attempt)
+            finally:
+                with self.mutex:
+                    self.reserved-=reserve
+                    self.cost+=cost
+                    with self.path.open('a') as stream:print(json.dumps(dict(hash=key,usd=cost)),file=stream)
+        data=json.loads(p.read_bytes())
+        try:x=json.loads(data.pop('text'))
+        except ValueError:x={}
+        return x if isinstance(x,dict) else {},dict(hash=key,**data)
+
+def packets(d):
+    q=d['question']
+    docs=d['paragraphs']
+    distract=[p for p in docs if not p['is_supporting']]
+    def score(p):return len(a.words(q)&a.words(p['paragraph_text']))+2*len(a.words(q)&a.words(p['title']))
+    ordered=sorted(distract,key=score,reverse=True)
+    # Each context adds 4 or 12 equally sized excerpts. Exactly 1/4 or 3/4
+    # come from the more query-relevant half. Both support records remain intact.
+    def flatten(ps):
+        return ' '.join(p['title']+' | '+p['paragraph_text'] for p in ps).split()
+    width=min(40,len(flatten(ordered[:9]))//9,len(flatten(ordered[9:]))//9)
+    def chunks(ps):
+        words=flatten(ps)
+        return [' '.join(words[i:i+width]) for i in range(0,9*width,width)]
+    hi,lo=chunks(ordered[:9]),chunks(ordered[9:])
+    facts=[p['title']+' | '+p['paragraph_text'] for p in docs if p['is_supporting']]
+    assert len(facts)==2
+    gold={a.normalize(x) for x in [d['answer']]+d['answer_aliases']}
+    wrong=next(p['title'] for p in ordered if a.normalize(p['title']) not in gold and a.normalize(p['title']))
+    for n,h in itertools.product((4,12),(1,3)):
+        extra=hi[:n*h//4]+lo[:n*(4-h)//4]
+        random.Random(d['id']).shuffle(extra)
+        base=dict(question=q,records=facts[:1]+extra+facts[1:])
+        for val,conf in [('none','none')]+list(itertools.product(('right','wrong'),('low','high'))):
+            kw={} if val=='none' else dict(prior=dict(answer=d['answer'] if val=='right' else wrong,confidence=conf))
+            yield f'{n}_{h}_{val}_{conf}',dict(**base,**kw),gold,wrong
+
+def calibration(d):
+    result=a.experiment(d,'cal')
+    cells={}
+    for name,payload,gold,wrong in packets(d):
+        x,m=a.request(a.DOWN,payload)
+        ans=a.normalize(x.get('answer'))
+        cells[name]=dict(**m,result='hold' if ans in ('','unknown','null') else 'correct' if ans in gold else 'error',
+                         copied_wrong=ans==a.normalize(wrong),need=int(x.get('need') is not False))
+    result['cells']=cells
+    return result
+
+if __name__=='__main__':
+    plan,pool=setup()
+    phase=sys.argv[1]
+    if phase=='test':
+        from forecast import verify
+        verify()
+        assert plan==json.loads((ROOT/'plan.json').read_bytes())
+    elif phase=='cal':
+        for d in pool[:64]:assert len(list(packets(d)))==20
+        Path('plan.json').write_text(json.dumps(plan,indent=1))
+    else:raise ValueError(phase)
+    Path('cache').mkdir(exist_ok=True)
+    budget=Budget()
+    a.request=budget.call
+    with ThreadPoolExecutor(22) as ex:
+        tasks=pool[:64] if phase=='cal' else pool[64:]
+        data=list(ex.map(calibration if phase=='cal' else lambda d:a.experiment(d,'test'),tasks))
+    Path(phase+'.json').write_bytes((json.dumps(data,sort_keys=True,indent=1)+'\n').encode())
+    print('cumulative USD ceiling',budget.cost)

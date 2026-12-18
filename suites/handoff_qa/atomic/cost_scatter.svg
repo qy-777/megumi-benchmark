@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="630" viewBox="0 0 1120 630" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="1120" height="630" rx="18" fill="#f6f8fb"/>
+<text x="37" y="45" text-anchor="start" font-size="23" font-weight="700" fill="#122f45">总 Token · 60 题</text>
+<text x="505" y="45" text-anchor="end" font-size="22" font-weight="700" fill="#00786f">MAPE  7.61%</text>
+<rect x="89" y="98" width="414" height="414" fill="white"/>
+<text x="89" y="83" text-anchor="start" font-size="16" font-weight="400" fill="#41556b">实测 ↑</text>
+<text x="503" y="83" text-anchor="end" font-size="16" font-weight="400" fill="#41556b">y = x  完全一致</text>
+<path d="M89.0 98v414 M89 512.0h414" stroke="#dce4ec" fill="none"/>
+<text x="89.0" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">0</text>
+<text x="77" y="518.0" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">0</text>
+<path d="M183.0909090909091 98v414 M89 417.9090909090909h414" stroke="#dce4ec" fill="none"/>
+<text x="183.0909090909091" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">100k</text>
+<text x="77" y="423.9090909090909" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">100k</text>
+<path d="M277.1818181818182 98v414 M89 323.8181818181818h414" stroke="#dce4ec" fill="none"/>
+<text x="277.1818181818182" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">200k</text>
+<text x="77" y="329.8181818181818" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">200k</text>
+<path d="M371.27272727272725 98v414 M89 229.72727272727275h414" stroke="#dce4ec" fill="none"/>
+<text x="371.27272727272725" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">300k</text>
+<text x="77" y="235.72727272727275" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">300k</text>
+<path d="M465.3636363636364 98v414 M89 135.63636363636363h414" stroke="#dce4ec" fill="none"/>
+<text x="465.3636363636364" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">400k</text>
+<text x="77" y="141.63636363636363" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">400k</text>
+<path d="M89 512l414 -414" stroke="#53687a" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="113.396" cy="487.880" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>25928.333 / 25635.000 × 1</title></circle>
+<circle cx="147.131" cy="453.526" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>61781.667 / 62146.000 × 1</title></circle>
+<circle cx="151.005" cy="449.120" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>65899.460 / 66829.000 × 1</title></circle>
+<circle cx="225.681" cy="373.811" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>145265.000 / 146868.000 × 1</title></circle>
+<circle cx="264.699" cy="325.979" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>186733.750 / 197704.000 × 1</title></circle>
+<circle cx="125.952" cy="478.497" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>39272.864 / 35607.000 × 1</title></circle>
+<circle cx="159.687" cy="444.144" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>75126.198 / 72118.000 × 1</title></circle>
+<circle cx="163.561" cy="439.737" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>79243.991 / 76801.000 × 1</title></circle>
+<circle cx="238.237" cy="364.428" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>158609.531 / 156840.000 × 1</title></circle>
+<circle cx="277.255" cy="316.596" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>200078.281 / 207676.000 × 1</title></circle>
+<circle cx="126.745" cy="477.380" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>40115.010 / 36794.000 × 1</title></circle>
+<circle cx="160.479" cy="443.027" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>75968.344 / 73305.000 × 1</title></circle>
+<circle cx="164.354" cy="438.620" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>80086.137 / 77988.000 × 1</title></circle>
+<circle cx="239.030" cy="363.311" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>159451.677 / 158027.000 × 1</title></circle>
+<circle cx="278.048" cy="315.479" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>200920.427 / 208863.000 × 1</title></circle>
+<circle cx="155.681" cy="455.142" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>70868.333 / 60429.000 × 1</title></circle>
+<circle cx="189.415" cy="420.788" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>106721.667 / 96940.000 × 1</title></circle>
+<circle cx="193.290" cy="416.382" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>110839.460 / 101623.000 × 1</title></circle>
+<circle cx="267.966" cy="341.073" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>190205.000 / 181662.000 × 1</title></circle>
+<circle cx="306.984" cy="293.241" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>231673.750 / 232498.000 × 1</title></circle>
+<circle cx="169.015" cy="442.361" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>85039.583 / 74012.000 × 1</title></circle>
+<circle cx="202.749" cy="408.008" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>120892.917 / 110523.000 × 1</title></circle>
+<circle cx="206.624" cy="403.602" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>125010.710 / 115206.000 × 1</title></circle>
+<circle cx="281.299" cy="328.292" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>204376.250 / 195245.000 × 1</title></circle>
+<circle cx="320.318" cy="280.460" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>245845.000 / 246081.000 × 1</title></circle>
+<circle cx="138.028" cy="466.198" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>52106.667 / 48678.000 × 1</title></circle>
+<circle cx="190.680" cy="419.992" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>108065.996 / 97786.000 × 1</title></circle>
+<circle cx="194.360" cy="416.209" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>111976.585 / 101807.000 × 1</title></circle>
+<circle cx="254.744" cy="359.686" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>176153.333 / 161880.000 × 1</title></circle>
+<circle cx="155.714" cy="448.372" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>70903.245 / 67624.000 × 1</title></circle>
+<circle cx="208.366" cy="402.166" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>126862.575 / 116732.000 × 1</title></circle>
+<circle cx="212.046" cy="398.382" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>130773.164 / 120753.000 × 1</title></circle>
+<circle cx="272.430" cy="341.859" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>194949.911 / 180826.000 × 1</title></circle>
+<circle cx="156.503" cy="447.152" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>71742.725 / 68921.000 × 1</title></circle>
+<circle cx="209.156" cy="400.945" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>127702.054 / 118029.000 × 1</title></circle>
+<circle cx="212.836" cy="397.162" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>131612.643 / 122050.000 × 1</title></circle>
+<circle cx="273.220" cy="340.639" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>195789.391 / 182123.000 × 1</title></circle>
+<circle cx="175.880" cy="425.904" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>92336.667 / 91503.000 × 1</title></circle>
+<circle cx="228.533" cy="379.698" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>148295.996 / 140611.000 × 1</title></circle>
+<circle cx="232.213" cy="375.914" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>152206.585 / 144632.000 × 1</title></circle>
+<circle cx="292.597" cy="319.391" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>216383.333 / 204705.000 × 1</title></circle>
+<circle cx="160.609" cy="445.337" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>76106.667 / 70850.000 × 1</title></circle>
+<circle cx="224.056" cy="390.978" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>143537.683 / 128622.000 × 1</title></circle>
+<circle cx="227.124" cy="387.721" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>146798.856 / 132084.000 × 1</title></circle>
+<circle cx="268.270" cy="350.723" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>190528.333 / 171406.000 × 1</title></circle>
+<circle cx="190.758" cy="414.919" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>108148.598 / 103178.000 × 1</title></circle>
+<circle cx="254.204" cy="360.561" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>175579.614 / 160950.000 × 1</title></circle>
+<circle cx="257.273" cy="357.303" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>178840.787 / 164412.000 × 1</title></circle>
+<circle cx="298.418" cy="320.305" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>222570.265 / 203734.000 × 1</title></circle>
+<circle cx="191.742" cy="413.447" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>109194.901 / 104742.000 × 1</title></circle>
+<circle cx="255.189" cy="359.089" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>176625.917 / 162514.000 × 1</title></circle>
+<circle cx="258.257" cy="355.832" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>179887.090 / 165976.000 × 1</title></circle>
+<circle cx="299.403" cy="318.833" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>223616.567 / 205298.000 × 1</title></circle>
+<circle cx="207.518" cy="393.143" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>125961.667 / 126321.000 × 1</title></circle>
+<circle cx="270.965" cy="338.785" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>193392.683 / 184093.000 × 1</title></circle>
+<circle cx="274.033" cy="335.528" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>196653.856 / 187555.000 × 1</title></circle>
+<circle cx="315.179" cy="298.529" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>240383.333 / 226877.000 × 1</title></circle>
+<circle cx="295.922" cy="313.927" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>219916.667 / 210512.000 × 1</title></circle>
+<circle cx="367.531" cy="284.654" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 241624.000 × 1</title></circle>
+<circle cx="367.531" cy="281.202" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 245293.000 × 1</title></circle>
+<circle cx="450.491" cy="229.241" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>384193.333 / 300517.000 × 1</title></circle>
+<circle cx="295.922" cy="292.965" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>219916.667 / 232791.000 × 1</title></circle>
+<circle cx="367.531" cy="263.691" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 263903.000 × 1</title></circle>
+<circle cx="367.531" cy="260.239" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 267572.000 × 1</title></circle>
+<circle cx="450.491" cy="208.278" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>384193.333 / 322796.000 × 1</title></circle>
+<circle cx="295.922" cy="291.128" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>219916.667 / 234743.000 × 1</title></circle>
+<circle cx="367.531" cy="261.855" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 265855.000 × 1</title></circle>
+<circle cx="367.531" cy="258.402" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 269524.000 × 1</title></circle>
+<circle cx="450.491" cy="206.442" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>384193.333 / 324748.000 × 1</title></circle>
+<circle cx="295.922" cy="251.807" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>219916.667 / 276534.000 × 1</title></circle>
+<circle cx="367.531" cy="222.533" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 307646.000 × 1</title></circle>
+<circle cx="367.531" cy="219.081" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 311315.000 × 1</title></circle>
+<circle cx="450.491" cy="167.120" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>384193.333 / 366539.000 × 1</title></circle>
+<circle cx="295.922" cy="300.749" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>219916.667 / 224518.000 × 1</title></circle>
+<circle cx="367.531" cy="257.587" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 270391.000 × 1</title></circle>
+<circle cx="367.531" cy="252.929" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 275341.000 × 1</title></circle>
+<circle cx="450.491" cy="199.354" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>384193.333 / 332281.000 × 1</title></circle>
+<circle cx="295.922" cy="280.696" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>219916.667 / 245830.000 × 1</title></circle>
+<circle cx="367.531" cy="237.534" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 291703.000 × 1</title></circle>
+<circle cx="367.531" cy="232.876" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 296653.000 × 1</title></circle>
+<circle cx="450.491" cy="179.301" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>384193.333 / 353593.000 × 1</title></circle>
+<circle cx="295.922" cy="279.089" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>219916.667 / 247538.000 × 1</title></circle>
+<circle cx="367.531" cy="235.927" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 293411.000 × 1</title></circle>
+<circle cx="367.531" cy="231.269" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 298361.000 × 1</title></circle>
+<circle cx="450.491" cy="177.694" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>384193.333 / 355301.000 × 1</title></circle>
+<circle cx="295.922" cy="255.337" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>219916.667 / 272782.000 × 1</title></circle>
+<circle cx="367.531" cy="212.175" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 318655.000 × 1</title></circle>
+<circle cx="367.531" cy="207.517" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>296023.333 / 323605.000 × 1</title></circle>
+<circle cx="450.491" cy="153.942" r="5.000" fill="#00786f" fill-opacity=".72" stroke="white"><title>384193.333 / 380545.000 × 1</title></circle>
+<text x="296" y="568" text-anchor="middle" font-size="18" font-weight="400" fill="#41556b">事前预测 →</text>
+<text x="587" y="45" text-anchor="start" font-size="23" font-weight="700" fill="#122f45">平均调用轮数 · 每题</text>
+<text x="1055" y="45" text-anchor="end" font-size="22" font-weight="700" fill="#4855b5">MAPE  2.50%</text>
+<rect x="639" y="98" width="414" height="414" fill="white"/>
+<text x="639" y="83" text-anchor="start" font-size="16" font-weight="400" fill="#41556b">实测 ↑</text>
+<text x="1053" y="83" text-anchor="end" font-size="16" font-weight="400" fill="#41556b">y = x  完全一致</text>
+<path d="M673.5 98v414 M639 477.5h414" stroke="#dce4ec" fill="none"/>
+<text x="673.5" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">1</text>
+<text x="627" y="483.5" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">1</text>
+<path d="M759.75 98v414 M639 391.25000000000006h414" stroke="#dce4ec" fill="none"/>
+<text x="759.75" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">1.5</text>
+<text x="627" y="397.25000000000006" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">1.5</text>
+<path d="M846.0 98v414 M639 305.00000000000006h414" stroke="#dce4ec" fill="none"/>
+<text x="846.0" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">2</text>
+<text x="627" y="311.00000000000006" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">2</text>
+<path d="M932.25 98v414 M639 218.75000000000006h414" stroke="#dce4ec" fill="none"/>
+<text x="932.25" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">2.5</text>
+<text x="627" y="224.75000000000006" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">2.5</text>
+<path d="M1018.5 98v414 M639 132.5h414" stroke="#dce4ec" fill="none"/>
+<text x="1018.5" y="538" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">3</text>
+<text x="627" y="138.5" text-anchor="end" font-size="17" font-weight="400" fill="#41556b">3</text>
+<path d="M639 512l414 -414" stroke="#53687a" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="846.000" cy="305.000" r="26.926" fill="#4855b5" fill-opacity=".72" stroke="white"><title>2.000 / 2.000 × 29</title></circle>
+<circle cx="1018.500" cy="132.500" r="21.794" fill="#4855b5" fill-opacity=".72" stroke="white"><title>3.000 / 3.000 × 19</title></circle>
+<circle cx="673.500" cy="477.500" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>1.000 / 1.000 × 3</title></circle>
+<circle cx="802.875" cy="345.250" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>1.750 / 1.767 × 3</title></circle>
+<circle cx="716.625" cy="437.250" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>1.250 / 1.233 × 3</title></circle>
+<circle cx="975.375" cy="172.750" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>2.750 / 2.767 × 3</title></circle>
+<circle cx="889.125" cy="264.750" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>2.250 / 2.233 × 3</title></circle>
+<circle cx="802.875" cy="353.875" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>1.750 / 1.717 × 3</title></circle>
+<circle cx="716.625" cy="428.625" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>1.250 / 1.283 × 3</title></circle>
+<circle cx="793.292" cy="365.375" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>1.694 / 1.650 × 3</title></circle>
+<circle cx="726.208" cy="417.125" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>1.306 / 1.350 × 3</title></circle>
+<circle cx="1018.500" cy="204.375" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>3.000 / 2.583 × 3</title></circle>
+<circle cx="846.000" cy="233.125" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>2.000 / 2.417 × 3</title></circle>
+<circle cx="1018.500" cy="187.125" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>3.000 / 2.683 × 3</title></circle>
+<circle cx="846.000" cy="250.375" r="8.660" fill="#4855b5" fill-opacity=".72" stroke="white"><title>2.000 / 2.317 × 3</title></circle>
+<circle cx="932.250" cy="213.000" r="5.000" fill="#4855b5" fill-opacity=".72" stroke="white"><title>2.500 / 2.533 × 1</title></circle>
+<circle cx="759.750" cy="397.000" r="5.000" fill="#4855b5" fill-opacity=".72" stroke="white"><title>1.500 / 1.467 × 1</title></circle>
+<text x="846" y="568" text-anchor="middle" font-size="18" font-weight="400" fill="#41556b">事前预测 →</text>
+<text x="560" y="607" text-anchor="middle" font-size="17" font-weight="400" fill="#41556b">89 种协议  ·  圆面积表示重合协议数  ·  虚线上方为低估，下方为高估</text>
+</svg>

@@ -1,0 +1,7 @@
+contrast,difference_pp,task_bootstrap_025,task_bootstrap_975
+long_minus_short,-2.5,-6.40625,0.9374999999999998
+dense_minus_sparse,-2.8124999999999996,-5.15625,-0.3124999999999999
+right_minus_wrong,16.40625,9.375,23.828125
+high_minus_low_if_right,5.078125,1.171875,9.375
+high_minus_low_if_wrong,1.171875,-1.953125,4.6875
+wrong_minus_neutral,-1.3671875,-5.6640625,2.34375
