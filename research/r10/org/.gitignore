@@ -1,0 +1,6 @@
+# Rebuilt from flow2.cu and the adjacent generator scripts.
+factor.cpp
+opt.cpp
+roles.cu
+roles2.cu
+scale.cu

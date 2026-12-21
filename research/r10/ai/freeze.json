@@ -1,0 +1,167 @@
+{
+  "menu": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "fixed": 4,
+  "validation": [
+    0.7583111326619982,
+    0.7487453766167164,
+    0.7583111326619982,
+    0.7583111326619982
+  ],
+  "winner": 0,
+  "tests": [
+    {
+      "left": 4,
+      "right": 1,
+      "feature": "capacity",
+      "threshold": 7,
+      "train": [
+        0.18408544766944598,
+        0.05983824275963365
+      ],
+      "reversal": false
+    },
+    {
+      "left": 4,
+      "right": 3,
+      "feature": "capacity",
+      "threshold": 7,
+      "train": [
+        0.3035298763147004,
+        0.06513870004652748
+      ],
+      "reversal": false
+    },
+    {
+      "left": 1,
+      "right": 3,
+      "feature": "capacity",
+      "threshold": 7,
+      "train": [
+        0.11944442864525444,
+        0.005300457286893839
+      ],
+      "reversal": false
+    },
+    {
+      "left": 13,
+      "right": 8,
+      "feature": "disagree",
+      "threshold": 4,
+      "train": [
+        -0.04506674719112436,
+        -0.18325199649542157
+      ],
+      "reversal": false
+    },
+    {
+      "left": 13,
+      "right": 11,
+      "feature": "capacity",
+      "threshold": 5,
+      "train": [
+        -0.033401940013114535,
+        0.020641265297051375
+      ],
+      "reversal": true
+    },
+    {
+      "left": 20,
+      "right": 21,
+      "feature": "final",
+      "threshold": 26,
+      "train": [
+        -0.055548013269555066,
+        -0.010851797781893834
+      ],
+      "reversal": false
+    },
+    {
+      "left": 9,
+      "right": 10,
+      "feature": "final",
+      "threshold": 26,
+      "train": [
+        -0.06876056232965305,
+        -0.023958827645527432
+      ],
+      "reversal": false
+    },
+    {
+      "left": 20,
+      "right": 22,
+      "feature": "life",
+      "threshold": 19,
+      "train": [
+        0.009700946549541335,
+        -0.00872296991665575
+      ],
+      "reversal": true
+    },
+    {
+      "left": 13,
+      "right": 14,
+      "feature": "first",
+      "threshold": 30,
+      "train": [
+        0.008198291297431465,
+        -0.007330366923891265
+      ],
+      "reversal": true
+    },
+    {
+      "left": 13,
+      "right": 15,
+      "feature": "first",
+      "threshold": 28,
+      "train": [
+        -0.017353535567179765,
+        -0.02694374408277394
+      ],
+      "reversal": false
+    },
+    {
+      "left": 13,
+      "right": 16,
+      "feature": "capacity",
+      "threshold": 4,
+      "train": [
+        0.0036211921820882417,
+        -0.014881267496127809
+      ],
+      "reversal": true
+    },
+    {
+      "left": 13,
+      "right": 17,
+      "feature": "capacity",
+      "threshold": 4,
+      "train": [
+        0.019012375919387425,
+        0.14949524663848532
+      ],
+      "reversal": false
+    }
+  ],
+  "prediction": "5b70fa3a76c3a50020f9aefe09a05d2c5f0248bb4004491be311c1f58928c003"
+}

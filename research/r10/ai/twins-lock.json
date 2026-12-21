@@ -1,0 +1,80 @@
+{
+  "families": 512,
+  "valid": [
+    0.6457735328427521,
+    0.6514310650521893,
+    0.6521238095000811
+  ],
+  "blend": 1.0,
+  "first_prediction": "28f8bcb7eddf384a5b8195278ebb9125ccf4c4400163a39405efd95b7d507d4e",
+  "tests": [
+    [
+      "adaptive",
+      "fixed"
+    ],
+    [
+      "trace",
+      "terminal"
+    ],
+    [
+      "named",
+      "trace"
+    ],
+    [
+      "named",
+      "post_blind"
+    ],
+    [
+      "post_blind",
+      "terminal"
+    ],
+    [
+      "adaptive",
+      "single"
+    ],
+    [
+      "adaptive",
+      "trial_plan"
+    ],
+    [
+      "adaptive",
+      "no_named"
+    ],
+    [
+      "adaptive",
+      "none"
+    ],
+    [
+      "trace",
+      "trial"
+    ],
+    [
+      "trial",
+      "frequency"
+    ],
+    [
+      "trial",
+      "terminal"
+    ],
+    [
+      "duplicate",
+      "terminal"
+    ],
+    [
+      "terminal",
+      "none"
+    ],
+    [
+      "trace_required",
+      "terminal_required"
+    ],
+    [
+      "trace_required",
+      "trial_required"
+    ],
+    [
+      "named_required",
+      "trace_required"
+    ]
+  ]
+}

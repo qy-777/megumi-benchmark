@@ -1,0 +1,4 @@
+C++ transitions 99873
+proposals [(('exit', False), 19341), (('exit', True), 9819), (('join', False), 18732), (('join', True), 10428), (('merge', False), 1545), (('merge', True), 642), (('move', False), 25011), (('move', True), 9981), (('split', False), 2817), (('split', True), 1557)]
+strict local improvement graph {'cycle': 0, 'terminal': 1539, 'all': 10935, 'profiles': 729}
+sdk 10 c099c6281d4bd821c0884111f845b453
