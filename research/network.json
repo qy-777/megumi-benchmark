@@ -1,0 +1,314 @@
+{
+  "engine": {
+    "package": "megumi-engine",
+    "version": "2.0.0",
+    "wheel_sha256": "954d87e242117da0a50fca1fbe7d36768406fbfaa5e96bdf4c2ba9b186b6a304",
+    "payload_sha256": "456658f3222854562c3d2ab155d98f3bc184468bdc75b45a98561ddf46ff4b09"
+  },
+  "document": "2a7756f4ffd406bbec5c57c9de9ddf4e64a755873af26653a639ea86fa4ec594",
+  "cupy": "14.3.0",
+  "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "driver": 13050,
+  "approve": {
+    "seconds": {
+      "serial": [
+        0.02677640000183601,
+        0.02655530000629369,
+        0.026423400006024167,
+        0.02923179999925196,
+        0.026513699995120987
+      ],
+      "cuda": [
+        0.03803239999979269,
+        0.03498359999503009,
+        0.0391589000064414,
+        0.03786969999782741,
+        0.03457190000335686
+      ]
+    },
+    "steps": [
+      {
+        "turn": 1,
+        "action": "idle",
+        "view": "09c1a381dfe0b9be6236685834a1cf714dc5d42132caec8eea98cb4049d11302",
+        "physical": "6259df3f859ab403e787136048988284",
+        "plans": {
+          "r0": "ask8_r0_r1",
+          "r1": "idle",
+          "r2": "ask9_r2_r3",
+          "r3": "idle",
+          "r4": "a5"
+        },
+        "parent": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": []
+      },
+      {
+        "turn": 2,
+        "action": "yes8_r1_r0",
+        "view": "1d7cf7fa767db53060cb1cfdf6ca718b9bfe227c2f07017544240cdf1075dc34",
+        "physical": "1d62e6b22425acbfa6e6bfaaf88b94af",
+        "plans": {
+          "r0": "idle",
+          "r1": "yes8_r1_r0",
+          "r2": "idle",
+          "r3": "no9_r3_r2",
+          "r4": "idle"
+        },
+        "parent": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": []
+      },
+      {
+        "turn": 3,
+        "action": "ask10_r1_r0",
+        "view": "6342f8c68581f3bb69103aaa4897c59cc6fc37fde9bd7a5f457da867e1216419",
+        "physical": "4928d061374b1c289a7c67ee0a1e0f91",
+        "plans": {
+          "r0": "idle",
+          "r1": "ask10_r1_r0",
+          "r2": "ask9_r2_r3",
+          "r3": "idle",
+          "r4": "idle"
+        },
+        "parent": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": [
+          0
+        ]
+      },
+      {
+        "turn": 4,
+        "action": "idle",
+        "view": "0ea22635d22f095732a45076f64d98e52c4b271dab1e4c097ec0555276aa14f4",
+        "physical": "8fcc289236cb022c707f85ff559e5176",
+        "plans": {
+          "r0": "yes10_r0_r1",
+          "r1": "idle",
+          "r2": "idle",
+          "r3": "no9_r3_r2",
+          "r4": "idle"
+        },
+        "parent": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": [
+          0
+        ]
+      },
+      {
+        "turn": 5,
+        "action": "idle",
+        "view": "088ae97d4e4bd5874b3133547724f2fa9cd4156f15fddd21f1df606b23c81634",
+        "physical": "394623b170a6e2ccd2be0c952a1d43cf",
+        "plans": {
+          "r0": "ask11_r0_r1",
+          "r1": "idle",
+          "r2": "idle",
+          "r3": "idle",
+          "r4": "idle"
+        },
+        "parent": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": [
+          0
+        ]
+      },
+      {
+        "turn": 6,
+        "action": "yes11_r1_r0",
+        "view": "5f8205aa5930db1b4f547b68458b0ded3da0583f7970a8650ebf4d02f65cf278",
+        "physical": "b297b855c1f3e7a8b94d03596551512d",
+        "plans": {
+          "r0": "idle",
+          "r1": "yes11_r1_r0",
+          "r2": "idle",
+          "r3": "idle",
+          "r4": "idle"
+        },
+        "parent": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": [
+          0
+        ]
+      }
+    ],
+    "session_sha256": "7d888757c0f20369a8b7312dea149ff398f8d31569dd9f361cdb145fbd1610fa"
+  },
+  "reject": {
+    "seconds": {
+      "serial": [
+        0.02661840000655502,
+        0.026188000003458,
+        0.027295899999444373,
+        0.02523480000672862,
+        0.025316999992355704
+      ],
+      "cuda": [
+        0.03348589999950491,
+        0.04103219999524299,
+        0.03831720000016503,
+        0.03355689998716116,
+        0.03385880000132602
+      ]
+    },
+    "steps": [
+      {
+        "turn": 1,
+        "action": "idle",
+        "view": "09c1a381dfe0b9be6236685834a1cf714dc5d42132caec8eea98cb4049d11302",
+        "physical": "6259df3f859ab403e787136048988284",
+        "plans": {
+          "r0": "ask8_r0_r1",
+          "r1": "idle",
+          "r2": "ask9_r2_r3",
+          "r3": "idle",
+          "r4": "a5"
+        },
+        "parent": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": []
+      },
+      {
+        "turn": 2,
+        "action": "no8_r1_r0",
+        "view": "1d7cf7fa767db53060cb1cfdf6ca718b9bfe227c2f07017544240cdf1075dc34",
+        "physical": "2b6d0d064a51c671086fa826b850e6e9",
+        "plans": {
+          "r0": "idle",
+          "r1": "no8_r1_r0",
+          "r2": "idle",
+          "r3": "no9_r3_r2",
+          "r4": "idle"
+        },
+        "parent": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": []
+      },
+      {
+        "turn": 3,
+        "action": "idle",
+        "view": "7ba77c40f577b6abefe538011aec31ab72c7c1d23f9ea63be43f1f52c4b57485",
+        "physical": "c5cd808e4f0306b6ed72393a8c148b62",
+        "plans": {
+          "r0": "ask8_r0_r1",
+          "r1": "idle",
+          "r2": "ask9_r2_r3",
+          "r3": "idle",
+          "r4": "idle"
+        },
+        "parent": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": []
+      },
+      {
+        "turn": 4,
+        "action": "no8_r1_r0",
+        "view": "95f21a037ad9d39c81f1bbb6face1953e2bcefcb561be098d89a5e0aa895812e",
+        "physical": "88e65abf02a2d69de461f8b397db52b3",
+        "plans": {
+          "r0": "idle",
+          "r1": "no8_r1_r0",
+          "r2": "idle",
+          "r3": "no9_r3_r2",
+          "r4": "idle"
+        },
+        "parent": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": []
+      },
+      {
+        "turn": 5,
+        "action": "idle",
+        "view": "9bc643a05c2152ece8050d4590d006e6165274e11df31ce421f5ad68c76d96d3",
+        "physical": "953282b7d8acdc79234494bd1fb4b1fb",
+        "plans": {
+          "r0": "ask8_r0_r1",
+          "r1": "idle",
+          "r2": "idle",
+          "r3": "idle",
+          "r4": "idle"
+        },
+        "parent": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": []
+      },
+      {
+        "turn": 6,
+        "action": "no8_r1_r0",
+        "view": "626747312946d4c3c2e591ab218600e77d875fa5e0f98780be740e1c8f266723",
+        "physical": "c7644ed2495938b8d21d42d007d71581",
+        "plans": {
+          "r0": "idle",
+          "r1": "no8_r1_r0",
+          "r2": "idle",
+          "r3": "idle",
+          "r4": "idle"
+        },
+        "parent": [
+          4,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "officers": []
+      }
+    ],
+    "session_sha256": "7f16b6c23a618a83570b2911e112f700e85568a2e3a06d24778be9940a393980"
+  }
+}

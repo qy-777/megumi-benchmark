@@ -1,0 +1,230 @@
+{
+  "world": {
+    "rounds": 6,
+    "travel": 1,
+    "places": [
+      {
+        "id": 2
+      }
+    ],
+    "people": [
+      {
+        "id": 0,
+        "start": 2,
+        "mode": "ask",
+        "chance": 0,
+        "goal": 0,
+        "energy": 4,
+        "strict": false,
+        "rules": [
+          {
+            "kind": "yes",
+            "when": "received",
+            "source": 1,
+            "peer": 1,
+            "action": 10,
+            "event": 10,
+            "place": -1,
+            "priority": 2,
+            "value": 0,
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "start": 2,
+        "mode": "ask",
+        "chance": 0,
+        "goal": 0,
+        "energy": 4,
+        "strict": false,
+        "rules": [
+          {
+            "kind": "yes",
+            "when": "received",
+            "source": 0,
+            "peer": 0,
+            "action": 8,
+            "event": 8,
+            "place": -1,
+            "priority": 2,
+            "value": 0,
+            "weight": 1
+          },
+          {
+            "kind": "yes",
+            "when": "received",
+            "source": 0,
+            "peer": 0,
+            "action": 11,
+            "event": 11,
+            "place": -1,
+            "priority": 2,
+            "value": 0,
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "start": 2,
+        "mode": "ask",
+        "chance": 0,
+        "goal": 0,
+        "energy": 2,
+        "strict": false,
+        "rules": []
+      },
+      {
+        "id": 3,
+        "start": 2,
+        "mode": "wait",
+        "chance": 0,
+        "goal": 0,
+        "energy": 4,
+        "strict": true,
+        "rules": [
+          {
+            "kind": "no",
+            "when": "received",
+            "source": 2,
+            "peer": 2,
+            "action": 9,
+            "event": 9,
+            "place": -1,
+            "priority": 2,
+            "value": 0,
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "start": 2,
+        "mode": "ask",
+        "chance": 0,
+        "goal": 0,
+        "energy": 4,
+        "strict": false,
+        "rules": []
+      }
+    ],
+    "actions": [
+      {
+        "id": 8,
+        "kind": "ask",
+        "place": -1,
+        "owners": [
+          0
+        ],
+        "targets": [
+          1
+        ],
+        "public": false,
+        "near": true,
+        "follow": false,
+        "once": true,
+        "cost": 1,
+        "gain": 2,
+        "price": 1,
+        "reward": 1
+      },
+      {
+        "id": 9,
+        "kind": "ask",
+        "place": -1,
+        "owners": [
+          2
+        ],
+        "targets": [
+          3
+        ],
+        "public": false,
+        "near": true,
+        "follow": false,
+        "once": true,
+        "cost": 1,
+        "gain": 2,
+        "price": 1,
+        "reward": 1
+      },
+      {
+        "id": 10,
+        "kind": "ask",
+        "place": -1,
+        "owners": [
+          1
+        ],
+        "targets": [
+          0
+        ],
+        "public": false,
+        "near": true,
+        "follow": false,
+        "once": true,
+        "cost": 1,
+        "gain": 2,
+        "price": 1,
+        "reward": 1
+      },
+      {
+        "id": 11,
+        "kind": "ask",
+        "place": -1,
+        "owners": [
+          0
+        ],
+        "targets": [
+          1
+        ],
+        "public": false,
+        "near": true,
+        "follow": false,
+        "once": true,
+        "cost": 1,
+        "gain": 2,
+        "price": 1,
+        "reward": 1
+      },
+      {
+        "id": 12,
+        "kind": "task",
+        "place": -1,
+        "owners": [
+          4
+        ],
+        "targets": [],
+        "public": true,
+        "near": false,
+        "follow": false,
+        "once": true,
+        "cost": 1,
+        "gain": 2,
+        "price": 1,
+        "reward": 1
+      }
+    ]
+  },
+  "seed": 42,
+  "parent": [
+    4,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "capacity": 2,
+  "bindings": {
+    "ask8_r0_r1": "apply",
+    "yes8_r1_r0": "accept",
+    "no8_r1_r0": "reject",
+    "ask9_r2_r3": "apply",
+    "no9_r3_r2": "reject",
+    "ask10_r1_r0": "appoint"
+  },
+  "dispatch": [
+    "ask10_r1_r0",
+    "ask11_r0_r1"
+  ]
+}

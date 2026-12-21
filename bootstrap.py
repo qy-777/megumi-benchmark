@@ -17,7 +17,7 @@ INPUT_SHA256 = "e2c2b9f366763cc0d752e746cd133916f67271d772de7b67a2799356bd677755
 
 WHEEL_PATH, PIN = (ROOT / "requirements-sdk.txt").read_text("utf8").strip().split(" --hash=sha256:")
 WHEEL = Path(WHEEL_PATH).name
-SDK_TAG = "engine-v" + WHEEL.split("-")[1]
+
 
 
 def publish(target, data):
@@ -34,7 +34,7 @@ def read(name, digest, tag):
     if target.is_file():
         payload = target.read_bytes()
     else:
-        if OFFLINE:
+        if OFFLINE or tag is None:
             raise FileNotFoundError(target)
         for attempt in range(3):
             try:
@@ -60,6 +60,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true")
     OFFLINE = parser.parse_args().offline
-    read(WHEEL, PIN, SDK_TAG)
+    read(WHEEL, PIN, "engine-v2.0.0")
     probe()
     print("Verified", WHEEL, PIN)

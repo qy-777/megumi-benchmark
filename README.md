@@ -1,17 +1,19 @@
 # MEGUMI Benchmark
 
+[研究入口与跨模块验收](RESEARCH.md) · [Forest、共享表达与逐轮核查](research/trace.md) · [CUDA 批处理](GPU.md)
+
 [R10 合成任务网与组织实验](research/r10/README.md) 提供结果、数据分卷校验清单和独立复算步骤。统计复算无需 GPU 或 SDK。
 
-无头科研评测。评测器负责实验计划、并发、预算、配对统计、断点与归档。物理演化、私有投影和重放统一使用已发布的 MEGUMI SDK 接口。
+无头科研评测。评测器负责实验计划、并发、预算、配对统计、断点与归档。物理演化、私有投影和重放统一使用锁定版本的 MEGUMI SDK 公开接口。
 
 ## 安装与验收
 
-请在仓库根目录使用全新 Python 3.13 虚拟环境。首次运行 bootstrap.py 下载并校验 [Engine 1.1.0](https://github.com/qy-777/megumi/releases/tag/engine-v1.1.0) wheel 和独立锁定的 1.0.0 参考样例，之后可用 --offline 检查本地缓存。无需克隆引擎或启动桌面服务。
+请在仓库根目录使用全新 Python 3.13 虚拟环境。Benchmark 1.2.0 使用 [Engine 2.0.0 wheel](https://github.com/qy-777/megumi/releases/download/engine-v2.0.0/megumi_engine-2.0.0-py3-none-any.whl)。bootstrap.py 将 wheel 和独立锁定的 1.0.0 参考样例下载到 vendor/ 并校验，之后可用 --offline 检查缓存。发布前可预置同摘要的 wheel。请用下方 pip 命令安装 SDK。uv pip 0.10.8 安装本地 wheel 时可能不记录 archive_info.hashes，导致来源校验失败。此时用 python -m pip install --force-reinstall --no-deps --require-hashes -r requirements-sdk.txt 重新安装。复现 Engine 1.1.0 请用独立工作树检出 7634c68，按该提交的 README 安装。
 
 ~~~sh
 python -I bootstrap.py
 python -m pip install --no-deps --require-hashes -r requirements-sdk.txt
-python -m pip install ".[test]"
+python -m pip install ".[test,strategy]"
 python -m pip check
 python -I -m pytest -q
 python -m suites.handoff_qa.verify

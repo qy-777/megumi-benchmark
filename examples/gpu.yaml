@@ -1,0 +1,15 @@
+rounds: 6
+actors:
+  a: {budget: {slot: 4}, actions: [send, idle]}
+  b: {budget: {slot: 2}, actions: [send, idle]}
+  c: {budget: 0, actions: [idle]}
+actions:
+  - {id: send, signal: 1, cost: {slot: 1}}
+  - {id: idle, idle: true, cost: {slot: 0}}
+edges:
+  - {source: a, target: b, detection: 0.8}
+  - {source: a, target: c, detection: 0.6}
+  - {source: b, target: c, detection: 0.9}
+noise: [0.7, 0.8, 0.9]
+runtime:
+  systems: {discovery: common, shared_expression: [a]}

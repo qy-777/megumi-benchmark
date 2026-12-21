@@ -15,7 +15,7 @@ def test_installed_engine_matches_release():
     wheel = ROOT / "vendor" / lock["wheel"]
     from megumi import parse_interventions
     assert parse_interventions([dict(op="clamp_budget", actor=0, amount=1)]).ops[0].active(0)
-    assert lock["version"] == "1.1.0"
+    assert lock["version"] == "2.0.0"
     assert (ROOT / "requirements-sdk.txt").read_text().strip() == (
         f"./vendor/{wheel.name} --hash=sha256:{lock['wheel_sha256']}"
     )
